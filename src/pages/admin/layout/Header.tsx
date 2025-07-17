@@ -12,7 +12,7 @@ import {
   Moon,
   Sun,
   // Bell,
-  User,
+  // User,
   Search,
   // Settings,
   LogOut,
@@ -300,13 +300,13 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
 
                 {/* Menu Items */}
                 <div className="p-2">
-                  <button
+                  {/* <button
                     // onClick={handleNavigateToProfile}
                     className="flex w-full items-center space-x-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted/50 hover:text-foreground"
                   >
                     <User className="h-4 w-4" />
                     <span>My Profile</span>
-                  </button>
+                  </button> */}
 
                   {/* <button className="flex w-full items-center space-x-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted/50 hover:text-foreground">
                     <Settings className="h-4 w-4" />

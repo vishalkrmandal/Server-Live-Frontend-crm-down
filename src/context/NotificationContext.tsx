@@ -46,7 +46,7 @@ export function NotificationProvider({ children, userType }: NotificationProvide
     const { user, getToken, activeRole, isAuthenticated } = useAuth()
 
     // Get API base URL
-    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
     // Initialize socket connection
     const initializeSocket = useCallback(() => {

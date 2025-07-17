@@ -4,7 +4,7 @@
 
 import { useState, useEffect } from "react"
 import { Outlet, useLocation } from "react-router-dom"
-import { Toaster } from 'react-hot-toast'
+// import { Toaster } from 'react-hot-toast'
 import Sidebar from "./Sidebar"
 import Header from "./Header"
 import { NotificationProvider } from "@/context/NotificationContext"
@@ -82,7 +82,7 @@ export default function AdminLayout() {
   return (
     <NotificationProvider userType="admin">
       {/* Toast notifications */}
-      <Toaster
+      {/* <Toaster
         position="top-right"
         toastOptions={{
           duration: 5000,
@@ -104,7 +104,7 @@ export default function AdminLayout() {
             },
           },
         }}
-      />
+      /> */}
 
       <div className="relative min-h-screen bg-background">
         <ImpersonationBanner />

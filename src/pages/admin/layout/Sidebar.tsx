@@ -9,11 +9,11 @@ import {
   ChevronDown,
   ChevronRight,
   BarChart2,
-  HeadphonesIcon,
+  // HeadphonesIcon,
   Home,
   Settings,
   HandshakeIcon,
-  UsersRound,
+  // UsersRound,
 } from "lucide-react"
 
 interface SidebarProps {
@@ -71,16 +71,16 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
         { title: "IB Withdrawals", path: "/admin/partner/ib-withdrawals" },
       ],
     },
-    {
-      title: "Support",
-      icon: HeadphonesIcon,
-      path: "/admin/support/portal",
-    },
-    {
-      title: "Agents Registration",
-      icon: UsersRound,
-      path: "/admin/agents-registration",
-    },
+    // {
+    //   title: "Support",
+    //   icon: HeadphonesIcon,
+    //   path: "/admin/support/portal",
+    // },
+    // {
+    //   title: "Agents Registration",
+    //   icon: UsersRound,
+    //   path: "/admin/agents-registration",
+    // },
   ]
 
   const toggleMenu = (title: string) => {

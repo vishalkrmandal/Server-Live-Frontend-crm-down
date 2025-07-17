@@ -126,10 +126,10 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
     setShowUserMenu(false)
   }
 
-  // const handleNavigateToProfile = () => {
-  //   navigate('/client/profile/my-profile')
-  //   setShowUserMenu(false)
-  // }
+  const handleNavigateToProfile = () => {
+    navigate('/client/profile/my-profile')
+    setShowUserMenu(false)
+  }
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -314,7 +314,7 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
                 {/* Menu Items */}
                 <div className="p-2">
                   <button
-                    // onClick={handleNavigateToProfile}
+                    onClick={handleNavigateToProfile}
                     className="flex w-full items-center space-x-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted/50 hover:text-foreground"
                   >
                     <User className="h-4 w-4" />

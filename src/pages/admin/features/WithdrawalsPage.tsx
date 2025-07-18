@@ -3,7 +3,9 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Search, Filter, Download, ChevronDown, X, MoreHorizontal, FileText, Eye, ThumbsUp, ThumbsDown } from "lucide-react"
+import { Search, Filter, 
+    // Download, 
+    ChevronDown, X, MoreHorizontal, FileText, Eye, ThumbsUp, ThumbsDown } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -101,8 +103,8 @@ const WithdrawalsPage = () => {
     const [approvalRemarks] = useState("Congratulations")
 
     const [statusOptions, setStatusOptions] = useState<string[]>([])
-    const [paymentMethodOptions, setPaymentMethodOptions] = useState<string[]>([])
-    const [planTypeOptions, setPlanTypeOptions] = useState<string[]>([])
+    // const [paymentMethodOptions, setPaymentMethodOptions] = useState<string[]>([])
+    // const [planTypeOptions, setPlanTypeOptions] = useState<string[]>([])
 
 
     const [isApproving, setIsApproving] = useState(false)
@@ -132,12 +134,12 @@ const WithdrawalsPage = () => {
             setWithdrawals(safeData)
 
             const uniqueStatuses = [...new Set(safeData.map((item: Withdrawal) => item.status as string))]
-            const uniquePaymentMethods = [...new Set(safeData.map((item: Withdrawal) => item.paymentMethod))]
-            const uniquePlanTypes = [...new Set(safeData.map((item: Withdrawal) => item.account?.accountType).filter(Boolean))]
+            // const uniquePaymentMethods = [...new Set(safeData.map((item: Withdrawal) => item.paymentMethod))]
+            // const uniquePlanTypes = [...new Set(safeData.map((item: Withdrawal) => item.account?.accountType).filter(Boolean))]
 
             setStatusOptions(uniqueStatuses as string[])
-            setPaymentMethodOptions(uniquePaymentMethods as string[])
-            setPlanTypeOptions(uniquePlanTypes as string[])
+            // setPaymentMethodOptions(uniquePaymentMethods as string[])
+            // setPlanTypeOptions(uniquePlanTypes as string[])
         } catch (error) {
             console.error('Error fetching withdrawals:', error)
             toast.error('Failed to fetch withdrawals')
@@ -339,23 +341,23 @@ const WithdrawalsPage = () => {
         }, 0)
     }
 
-    const handleExport = (format: string) => {
-        try {
-            const filteredData = filterWithdrawals().map(w => ({
-                ...w,
-                account: {
-                    ...w.account,
-                    // Provide a default balance if missing (e.g., 0)
-                    balance: (w.account as any).balance ?? 0,
-                }
-            }))
-            withdrawalService.exportWithdrawals(filteredData, format)
-            toast.success(`Withdrawals exported as ${format.toUpperCase()} successfully`)
-        } catch (error) {
-            console.error(`Error exporting as ${format}:`, error)
-            toast.error(`Failed to export as ${format}`)
-        }
-    }
+    // const handleExport = (format: string) => {
+    //     try {
+    //         const filteredData = filterWithdrawals().map(w => ({
+    //             ...w,
+    //             account: {
+    //                 ...w.account,
+    //                 // Provide a default balance if missing (e.g., 0)
+    //                 balance: (w.account as any).balance ?? 0,
+    //             }
+    //         }))
+    //         withdrawalService.exportWithdrawals(filteredData, format)
+    //         toast.success(`Withdrawals exported as ${format.toUpperCase()} successfully`)
+    //     } catch (error) {
+    //         console.error(`Error exporting as ${format}:`, error)
+    //         toast.error(`Failed to export as ${format}`)
+    //     }
+    // }
 
     const paginateWithdrawals = (items: Withdrawal[]) => {
         const indexOfLastItem = currentPage * itemsPerPage
@@ -583,7 +585,7 @@ const WithdrawalsPage = () => {
                                             </Select>
                                         </div>
 
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <p className="text-xs font-medium mb-1">Payment Method</p>
                                             <Select value={selectedPaymentMethod || ""} onValueChange={setSelectedPaymentMethod}>
                                                 <SelectTrigger className="w-full">
@@ -596,9 +598,9 @@ const WithdrawalsPage = () => {
                                                     ))}
                                                 </SelectContent>
                                             </Select>
-                                        </div>
+                                        </div> */}
 
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <p className="text-xs font-medium mb-1">Plan Type</p>
                                             <Select value={selectedPlanType || ""} onValueChange={setSelectedPlanType}>
                                                 <SelectTrigger className="w-full">
@@ -611,9 +613,9 @@ const WithdrawalsPage = () => {
                                                     ))}
                                                 </SelectContent>
                                             </Select>
-                                        </div>
+                                        </div> */}
 
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <p className="text-xs font-medium mb-1">Date Range</p>
                                             <div className="grid grid-cols-2 gap-2">
                                                 <Input
@@ -630,10 +632,10 @@ const WithdrawalsPage = () => {
                                                     placeholder="End Date"
                                                 />
                                             </div>
-                                        </div>
+                                        </div> */}
 
                                         <DropdownMenuSeparator />
-                                        <DropdownMenuItem onClick={() => {
+                                        {/* <DropdownMenuItem onClick={() => {
                                             setSelectedStatus(null)
                                             setSelectedPaymentMethod(null)
                                             setSelectedPlanType(null)
@@ -642,11 +644,11 @@ const WithdrawalsPage = () => {
                                         }}>
                                             <X className="mr-2 h-4 w-4" />
                                             Reset Filters
-                                        </DropdownMenuItem>
+                                        </DropdownMenuItem> */}
                                     </DropdownMenuContent>
                                 </DropdownMenu>
 
-                                <DropdownMenu>
+                                {/* <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                         <Button variant="outline">
                                             <Download className="mr-2 h-4 w-4" />
@@ -667,7 +669,7 @@ const WithdrawalsPage = () => {
                                             Export as DOCX
                                         </DropdownMenuItem>
                                     </DropdownMenuContent>
-                                </DropdownMenu>
+                                </DropdownMenu> */}
                             </div>
                         </div>
 

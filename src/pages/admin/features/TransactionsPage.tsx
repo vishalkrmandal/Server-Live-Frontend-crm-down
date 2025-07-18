@@ -312,7 +312,7 @@ const TransactionsPage = () => {
                                             </Select>
                                         </div>
 
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <p className="text-xs font-medium mb-1">Plan Type</p>
                                             <Select value={selectedPlanType || ""} onValueChange={setSelectedPlanType}>
                                                 <SelectTrigger className="w-full">
@@ -326,9 +326,9 @@ const TransactionsPage = () => {
                                                     <SelectItem value="PREMIUM">Premium</SelectItem>
                                                 </SelectContent>
                                             </Select>
-                                        </div>
+                                        </div> */}
 
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <p className="text-xs font-medium mb-1">Payment Method</p>
                                             <Select value={selectedPaymentMethod || ""} onValueChange={setSelectedPaymentMethod}>
                                                 <SelectTrigger className="w-full">
@@ -343,9 +343,9 @@ const TransactionsPage = () => {
                                                     <SelectItem value="Internal Transfer">Internal Transfer</SelectItem>
                                                 </SelectContent>
                                             </Select>
-                                        </div>
+                                        </div> */}
 
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <p className="text-xs font-medium mb-1">Date Range</p>
                                             <div className="grid grid-cols-2 gap-2">
                                                 <Input
@@ -361,7 +361,7 @@ const TransactionsPage = () => {
                                                     placeholder="End Date"
                                                 />
                                             </div>
-                                        </div>
+                                        </div> */}
 
                                         <DropdownMenuSeparator />
                                         <DropdownMenuItem onClick={resetFilters}>

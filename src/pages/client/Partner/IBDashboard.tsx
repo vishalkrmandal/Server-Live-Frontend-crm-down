@@ -25,7 +25,7 @@ import {
     Banknote,
     History,
     Users,
-    Trees,
+    // Trees,
     Wallet,
     RefreshCw,
     ArrowUpRight,
@@ -34,7 +34,7 @@ import {
     XCircle,
     Eye
 } from "lucide-react";
-import IBTree from './IBTree';
+// import IBTree from './IBTree';
 import { useNavigate } from 'react-router-dom';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -297,19 +297,19 @@ const IBDashboard = () => {
 
             {/* Lightweight Tabs */}
             <Tabs defaultValue={activeTab} onValueChange={setActiveTab} className="space-y-4">
-                <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="details">
+                <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="details" className="data-[state=active]:bg-card">
                         <Users className="mr-2 h-4 w-4" />
                         Partner Details
                     </TabsTrigger>
-                    <TabsTrigger value="withdrawals">
+                    <TabsTrigger value="withdrawals" className="data-[state=active]:bg-card">
                         <History className="mr-2 h-4 w-4" />
                         Withdrawal History
                     </TabsTrigger>
-                    <TabsTrigger value="tree">
+                    {/* <TabsTrigger value="tree">
                         <Trees className="mr-2 h-4 w-4" />
                         Network Tree
-                    </TabsTrigger>
+                    </TabsTrigger> */}
                 </TabsList>
 
                 {/* Partner Details Tab */}
@@ -484,7 +484,7 @@ const IBDashboard = () => {
                 </TabsContent>
 
                 {/* IB Tree Tab */}
-                <TabsContent value="tree">
+                {/* <TabsContent value="tree">
                     <Card>
                         <CardHeader>
                             <CardTitle>Network Tree</CardTitle>
@@ -496,7 +496,7 @@ const IBDashboard = () => {
                             <IBTree partnersList={partnersList} />
                         </CardContent>
                     </Card>
-                </TabsContent>
+                </TabsContent> */}
             </Tabs>
         </div>
     );

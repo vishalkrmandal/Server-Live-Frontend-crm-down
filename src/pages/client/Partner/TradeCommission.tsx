@@ -15,9 +15,9 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import {
-    FileSpreadsheet,
-    FileText,
-    Download,
+    // FileSpreadsheet,
+    // FileText,
+    // Download,
     TrendingUp,
     DollarSign,
     BarChart3,
@@ -31,8 +31,8 @@ import {
     Mail,
     Globe
 } from "lucide-react";
-import ExcelJS from 'exceljs';
-import jsPDF from 'jspdf';
+// import ExcelJS from 'exceljs';
+// import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as React from 'react';
@@ -103,10 +103,10 @@ const TradeCommission = () => {
     const [syncStatus, setSyncStatus] = useState<SyncStatus | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [refreshing, setRefreshing] = useState<boolean>(false);
-    const [exporting, setExporting] = useState<{ excel: boolean; pdf: boolean }>({
-        excel: false,
-        pdf: false
-    });
+    // const [exporting, setExporting] = useState<{ excel: boolean; pdf: boolean }>({
+    //     excel: false,
+    //     pdf: false
+    // });
     const [expandedPartner, setExpandedPartner] = useState<string | null>(null);
     const [partnerTrades, setPartnerTrades] = useState<{ [key: string]: TradeCommission[] }>({});
     const [loadingPartnerTrades, setLoadingPartnerTrades] = useState<{ [key: string]: boolean }>({});
@@ -278,209 +278,209 @@ const TradeCommission = () => {
         return amount.toFixed(4);
     };
 
-    const exportToExcel = async () => {
-        try {
-            setExporting(prev => ({ ...prev, excel: true }));
+    // const exportToExcel = async () => {
+    //     try {
+    //         setExporting(prev => ({ ...prev, excel: true }));
 
-            const exportData = trades.map(trade => ({
-                'AC NO': trade.acNo,
-                'Open Time': formatDateTime(trade.openTime),
-                'Close Time': formatDateTime(trade.closeTime),
-                'Open Price': trade.openPrice,
-                'Close Price': trade.closePrice,
-                'Symbol': trade.symbol,
-                'Profit': trade.profit,
-                'Volume': trade.volume,
-                'Commission': trade.rebate,
-                'Status': trade.status,
-                'Level': trade.level || 'N/A'
-            }));
+    //         const exportData = trades.map(trade => ({
+    //             'AC NO': trade.acNo,
+    //             'Open Time': formatDateTime(trade.openTime),
+    //             'Close Time': formatDateTime(trade.closeTime),
+    //             'Open Price': trade.openPrice,
+    //             'Close Price': trade.closePrice,
+    //             'Symbol': trade.symbol,
+    //             'Profit': trade.profit,
+    //             'Volume': trade.volume,
+    //             'Commission': trade.rebate,
+    //             'Status': trade.status,
+    //             'Level': trade.level || 'N/A'
+    //         }));
 
-            // Add totals row
-            exportData.push({
-                'AC NO': '',
-                'Open Time': '',
-                'Close Time': '',
-                'Open Price': '',
-                'Close Price': '',
-                'Symbol': '',
-                'Profit': totals.totalProfit,
-                'Volume': totals.totalVolume,
-                'Commission': totals.totalRebate,
-                'Status': 'TOTAL',
-                'Level': ''
-            });
+    //         // Add totals row
+    //         exportData.push({
+    //             'AC NO': '',
+    //             'Open Time': '',
+    //             'Close Time': '',
+    //             'Open Price': '',
+    //             'Close Price': '',
+    //             'Symbol': '',
+    //             'Profit': totals.totalProfit,
+    //             'Volume': totals.totalVolume,
+    //             'Commission': totals.totalRebate,
+    //             'Status': 'TOTAL',
+    //             'Level': ''
+    //         });
 
-            // Use exceljs for Excel export
-            const workbook = new ExcelJS.Workbook();
-            const worksheet = workbook.addWorksheet('Commission Trades');
+    //         // Use exceljs for Excel export
+    //         const workbook = new ExcelJS.Workbook();
+    //         const worksheet = workbook.addWorksheet('Commission Trades');
 
-            // Define columns
-            worksheet.columns = [
-                { header: 'AC NO', key: 'acNo', width: 12 },
-                { header: 'Open Time', key: 'openTime', width: 20 },
-                { header: 'Close Time', key: 'closeTime', width: 20 },
-                { header: 'Open Price', key: 'openPrice', width: 12 },
-                { header: 'Close Price', key: 'closePrice', width: 12 },
-                { header: 'Symbol', key: 'symbol', width: 12 },
-                { header: 'Profit', key: 'profit', width: 12 },
-                { header: 'Volume', key: 'volume', width: 10 },
-                { header: 'Commission', key: 'commission', width: 12 },
-                { header: 'Status', key: 'status', width: 10 },
-                { header: 'Level', key: 'level', width: 8 },
-            ];
+    //         // Define columns
+    //         worksheet.columns = [
+    //             { header: 'AC NO', key: 'acNo', width: 12 },
+    //             { header: 'Open Time', key: 'openTime', width: 20 },
+    //             { header: 'Close Time', key: 'closeTime', width: 20 },
+    //             { header: 'Open Price', key: 'openPrice', width: 12 },
+    //             { header: 'Close Price', key: 'closePrice', width: 12 },
+    //             { header: 'Symbol', key: 'symbol', width: 12 },
+    //             { header: 'Profit', key: 'profit', width: 12 },
+    //             { header: 'Volume', key: 'volume', width: 10 },
+    //             { header: 'Commission', key: 'commission', width: 12 },
+    //             { header: 'Status', key: 'status', width: 10 },
+    //             { header: 'Level', key: 'level', width: 8 },
+    //         ];
 
-            // Add trade rows
-            trades.forEach(trade => {
-                worksheet.addRow({
-                    acNo: trade.acNo,
-                    openTime: formatDateTime(trade.openTime),
-                    closeTime: formatDateTime(trade.closeTime),
-                    openPrice: trade.openPrice,
-                    closePrice: trade.closePrice,
-                    symbol: trade.symbol,
-                    profit: trade.profit,
-                    volume: trade.volume,
-                    commission: trade.rebate,
-                    status: trade.status,
-                    level: trade.level || 'N/A'
-                });
-            });
+    //         // Add trade rows
+    //         trades.forEach(trade => {
+    //             worksheet.addRow({
+    //                 acNo: trade.acNo,
+    //                 openTime: formatDateTime(trade.openTime),
+    //                 closeTime: formatDateTime(trade.closeTime),
+    //                 openPrice: trade.openPrice,
+    //                 closePrice: trade.closePrice,
+    //                 symbol: trade.symbol,
+    //                 profit: trade.profit,
+    //                 volume: trade.volume,
+    //                 commission: trade.rebate,
+    //                 status: trade.status,
+    //                 level: trade.level || 'N/A'
+    //             });
+    //         });
 
-            // Add totals row
-            worksheet.addRow({
-                acNo: '',
-                openTime: '',
-                closeTime: '',
-                openPrice: '',
-                closePrice: '',
-                symbol: '',
-                profit: totals.totalProfit,
-                volume: totals.totalVolume,
-                commission: totals.totalRebate,
-                status: 'TOTAL',
-                level: ''
-            });
+    //         // Add totals row
+    //         worksheet.addRow({
+    //             acNo: '',
+    //             openTime: '',
+    //             closeTime: '',
+    //             openPrice: '',
+    //             closePrice: '',
+    //             symbol: '',
+    //             profit: totals.totalProfit,
+    //             volume: totals.totalVolume,
+    //             commission: totals.totalRebate,
+    //             status: 'TOTAL',
+    //             level: ''
+    //         });
 
-            // Style header row
-            worksheet.getRow(1).font = { bold: true };
+    //         // Style header row
+    //         worksheet.getRow(1).font = { bold: true };
 
-            // Download file
-            const buffer = await workbook.xlsx.writeBuffer();
-            const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-            const fileName = `commission_trades_${new Date().toISOString().split('T')[0]}.xlsx`;
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = fileName;
-            link.click();
-            URL.revokeObjectURL(link.href);
+    //         // Download file
+    //         const buffer = await workbook.xlsx.writeBuffer();
+    //         const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    //         const fileName = `commission_trades_${new Date().toISOString().split('T')[0]}.xlsx`;
+    //         const link = document.createElement('a');
+    //         link.href = URL.createObjectURL(blob);
+    //         link.download = fileName;
+    //         link.click();
+    //         URL.revokeObjectURL(link.href);
 
-            // Set column widths
-            const colWidths = [
-                { wch: 10 }, // AC NO
-                { wch: 20 }, // Open Time
-                { wch: 20 }, // Close Time
-                { wch: 12 }, // Open Price
-                { wch: 12 }, // Close Price
-                { wch: 12 }, // Symbol
-                { wch: 12 }, // Profit
-                { wch: 10 }, // Volume
-                { wch: 12 }, // Commission
-                { wch: 10 }, // Status
-                { wch: 8 }   // Level
-            ];
-            worksheet.columns.forEach((_, i) => {
-                worksheet.getColumn(i + 1).width = colWidths[i].wch;
-            });
+    //         // Set column widths
+    //         const colWidths = [
+    //             { wch: 10 }, // AC NO
+    //             { wch: 20 }, // Open Time
+    //             { wch: 20 }, // Close Time
+    //             { wch: 12 }, // Open Price
+    //             { wch: 12 }, // Close Price
+    //             { wch: 12 }, // Symbol
+    //             { wch: 12 }, // Profit
+    //             { wch: 10 }, // Volume
+    //             { wch: 12 }, // Commission
+    //             { wch: 10 }, // Status
+    //             { wch: 8 }   // Level
+    //         ];
+    //         worksheet.columns.forEach((_, i) => {
+    //             worksheet.getColumn(i + 1).width = colWidths[i].wch;
+    //         });
 
-            toast.success("Excel file exported successfully!");
-        } catch (error) {
-            console.error("Error exporting to Excel:", error);
-            toast.error("Failed to export Excel file");
-        } finally {
-            setExporting(prev => ({ ...prev, excel: false }));
-        }
-    };
+    //         toast.success("Excel file exported successfully!");
+    //     } catch (error) {
+    //         console.error("Error exporting to Excel:", error);
+    //         toast.error("Failed to export Excel file");
+    //     } finally {
+    //         setExporting(prev => ({ ...prev, excel: false }));
+    //     }
+    // };
 
-    const exportToPDF = async () => {
-        try {
-            setExporting(prev => ({ ...prev, pdf: true }));
+    // const exportToPDF = async () => {
+    //     try {
+    //         setExporting(prev => ({ ...prev, pdf: true }));
 
-            const pdf = new jsPDF();
+    //         const pdf = new jsPDF();
 
-            // Add title
-            pdf.setFontSize(20);
-            pdf.text('Commission Trades Report', 20, 20);
+    //         // Add title
+    //         pdf.setFontSize(20);
+    //         pdf.text('Commission Trades Report', 20, 20);
 
-            // Add date and summary
-            pdf.setFontSize(12);
-            pdf.text(`Generated on: ${new Date().toLocaleDateString()}`, 20, 35);
-            if (summary) {
-                pdf.text(`Total Commission (30 days): $${summary.totalCommission.toFixed(4)}`, 20, 45);
-                pdf.text(`Total Trades: ${summary.totalTrades}`, 20, 55);
-            }
+    //         // Add date and summary
+    //         pdf.setFontSize(12);
+    //         pdf.text(`Generated on: ${new Date().toLocaleDateString()}`, 20, 35);
+    //         if (summary) {
+    //             pdf.text(`Total Commission (30 days): $${summary.totalCommission.toFixed(4)}`, 20, 45);
+    //             pdf.text(`Total Trades: ${summary.totalTrades}`, 20, 55);
+    //         }
 
-            // Prepare table data
-            const tableData = trades.map(trade => [
-                trade.acNo,
-                formatDateTime(trade.openTime),
-                formatDateTime(trade.closeTime),
-                trade.openPrice,
-                trade.closePrice,
-                trade.symbol,
-                formatCurrency(trade.profit),
-                trade.volume.toFixed(4),
-                formatCurrency(trade.rebate),
-                trade.status,
-                trade.level?.toString() || 'N/A'
-            ]);
+    //         // Prepare table data
+    //         const tableData = trades.map(trade => [
+    //             trade.acNo,
+    //             formatDateTime(trade.openTime),
+    //             formatDateTime(trade.closeTime),
+    //             trade.openPrice,
+    //             trade.closePrice,
+    //             trade.symbol,
+    //             formatCurrency(trade.profit),
+    //             trade.volume.toFixed(4),
+    //             formatCurrency(trade.rebate),
+    //             trade.status,
+    //             trade.level?.toString() || 'N/A'
+    //         ]);
 
-            // Add totals row
-            tableData.push([
-                '',
-                '',
-                '',
-                '',
-                '',
-                'Total:',
-                formatCurrency(totals.totalProfit),
-                totals.totalVolume.toFixed(4),
-                formatCurrency(totals.totalRebate),
-                '',
-                ''
-            ]);
+    //         // Add totals row
+    //         tableData.push([
+    //             '',
+    //             '',
+    //             '',
+    //             '',
+    //             '',
+    //             'Total:',
+    //             formatCurrency(totals.totalProfit),
+    //             totals.totalVolume.toFixed(4),
+    //             formatCurrency(totals.totalRebate),
+    //             '',
+    //             ''
+    //         ]);
 
-            // Create table
-            (pdf as any).autoTable({
-                startY: summary ? 65 : 55,
-                head: [['AC NO', 'Open Time', 'Close Time', 'Open Price', 'Close Price', 'Symbol', 'Profit', 'Volume', 'Commission', 'Status', 'Level']],
-                body: tableData,
-                styles: {
-                    fontSize: 7,
-                    cellPadding: 1
-                },
-                headStyles: {
-                    fillColor: [59, 130, 246],
-                    textColor: [255, 255, 255]
-                },
-                footStyles: {
-                    fillColor: [243, 244, 246],
-                    textColor: [0, 0, 0],
-                    fontStyle: 'bold'
-                }
-            });
+    //         // Create table
+    //         (pdf as any).autoTable({
+    //             startY: summary ? 65 : 55,
+    //             head: [['AC NO', 'Open Time', 'Close Time', 'Open Price', 'Close Price', 'Symbol', 'Profit', 'Volume', 'Commission', 'Status', 'Level']],
+    //             body: tableData,
+    //             styles: {
+    //                 fontSize: 7,
+    //                 cellPadding: 1
+    //             },
+    //             headStyles: {
+    //                 fillColor: [59, 130, 246],
+    //                 textColor: [255, 255, 255]
+    //             },
+    //             footStyles: {
+    //                 fillColor: [243, 244, 246],
+    //                 textColor: [0, 0, 0],
+    //                 fontStyle: 'bold'
+    //             }
+    //         });
 
-            const fileName = `commission_trades_${new Date().toISOString().split('T')[0]}.pdf`;
-            pdf.save(fileName);
+    //         const fileName = `commission_trades_${new Date().toISOString().split('T')[0]}.pdf`;
+    //         pdf.save(fileName);
 
-            toast.success("PDF file exported successfully!");
-        } catch (error) {
-            console.error("Error exporting to PDF:", error);
-            toast.error("Failed to export PDF file");
-        } finally {
-            setExporting(prev => ({ ...prev, pdf: false }));
-        }
-    };
+    //         toast.success("PDF file exported successfully!");
+    //     } catch (error) {
+    //         console.error("Error exporting to PDF:", error);
+    //         toast.error("Failed to export PDF file");
+    //     } finally {
+    //         setExporting(prev => ({ ...prev, pdf: false }));
+    //     }
+    // };
 
     if (loading) {
         return (
@@ -609,7 +609,7 @@ const TradeCommission = () => {
             </div>
 
             {/* Export Buttons */}
-            <div className="flex justify-end gap-3">
+            {/* <div className="flex justify-end gap-3">
                 <Button
                     onClick={exportToExcel}
                     disabled={exporting.excel || trades.length === 0}
@@ -647,7 +647,7 @@ const TradeCommission = () => {
                         </>
                     )}
                 </Button>
-            </div>
+            </div> */}
 
             {/* IB Partners Table */}
             <Card>

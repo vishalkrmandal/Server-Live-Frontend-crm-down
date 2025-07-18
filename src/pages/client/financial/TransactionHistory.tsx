@@ -3,10 +3,12 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Download, Filter, Search, X, Calendar } from "lucide-react"
+import { 
+  // Download, Filter, 
+  Search, X, Calendar } from "lucide-react"
 import axios from "axios"
-import ExcelJS from 'exceljs'
-import { jsPDF } from 'jspdf'
+// import ExcelJS from 'exceljs'
+// import { jsPDF } from 'jspdf'
 import 'jspdf-autotable'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
@@ -38,7 +40,7 @@ export default function TransactionHistory() {
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [totalCount, setTotalCount] = useState(0)
-  const [showExportMenu, setShowExportMenu] = useState(false)
+  // const [showExportMenu, setShowExportMenu] = useState(false)
   const [itemsPerPage, setItemsPerPage] = useState(10)
 
   // Function to fetch transactions from backend
@@ -115,292 +117,292 @@ export default function TransactionHistory() {
   }
 
   // Export transactions to Excel
-  const exportToExcel = async () => {
-    try {
-      // Build query parameters for export (without pagination)
-      const params = new URLSearchParams()
-      if (transactionType !== "all") params.append("type", transactionType)
-      if (status !== "all") params.append("status", status)
-      if (startDate) params.append("startDate", startDate)
-      if (endDate) params.append("endDate", endDate)
-      if (search) params.append("search", search)
+  // const exportToExcel = async () => {
+  //   try {
+  //     // Build query parameters for export (without pagination)
+  //     const params = new URLSearchParams()
+  //     if (transactionType !== "all") params.append("type", transactionType)
+  //     if (status !== "all") params.append("status", status)
+  //     if (startDate) params.append("startDate", startDate)
+  //     if (endDate) params.append("endDate", endDate)
+  //     if (search) params.append("search", search)
 
-      const token = localStorage.getItem("clientToken")
-      const response = await axios.get(`${API_BASE_URL}/api/transactions/export?${params.toString()}`, {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      })
+  //     const token = localStorage.getItem("clientToken")
+  //     const response = await axios.get(`${API_BASE_URL}/api/transactions/export?${params.toString()}`, {
+  //       headers: {
+  //         Authorization: `Bearer ${token}`
+  //       }
+  //     })
 
-      if (response.data.success) {
-        const transactions = response.data.data
+  //     if (response.data.success) {
+  //       const transactions = response.data.data
 
-        // Format data for Excel
-        const workbook = new ExcelJS.Workbook()
-        const worksheet = workbook.addWorksheet('Transactions')
+  //       // Format data for Excel
+  //       const workbook = new ExcelJS.Workbook()
+  //       const worksheet = workbook.addWorksheet('Transactions')
 
-        // Add header row
-        worksheet.addRow([
-          "Date & Time",
-          "Type",
-          "Description",
-          "Amount",
-          "Account",
-          "Status"
-        ])
+  //       // Add header row
+  //       worksheet.addRow([
+  //         "Date & Time",
+  //         "Type",
+  //         "Description",
+  //         "Amount",
+  //         "Account",
+  //         "Status"
+  //       ])
 
-        // Add data rows
-        transactions.forEach((transaction: Transaction) => {
-          worksheet.addRow([
-            transaction.formattedDate,
-            transaction.type,
-            transaction.description,
-            transaction.amount,
-            transaction.account,
-            transaction.status
-          ])
-        })
+  //       // Add data rows
+  //       transactions.forEach((transaction: Transaction) => {
+  //         worksheet.addRow([
+  //           transaction.formattedDate,
+  //           transaction.type,
+  //           transaction.description,
+  //           transaction.amount,
+  //           transaction.account,
+  //           transaction.status
+  //         ])
+  //       })
 
-        // Style header row
-        worksheet.getRow(1).font = { bold: true }
+  //       // Style header row
+  //       worksheet.getRow(1).font = { bold: true }
 
-        // Auto width for columns
-        worksheet.columns.forEach((column) => {
-          let maxLength = 10
-          if (typeof column.eachCell === "function") {
-            column.eachCell({ includeEmpty: true }, (cell) => {
-              const cellValue = cell.value ? cell.value.toString() : ''
-              maxLength = Math.max(maxLength, cellValue.length)
-            })
-          }
-          column.width = maxLength + 2
-        })
+  //       // Auto width for columns
+  //       worksheet.columns.forEach((column) => {
+  //         let maxLength = 10
+  //         if (typeof column.eachCell === "function") {
+  //           column.eachCell({ includeEmpty: true }, (cell) => {
+  //             const cellValue = cell.value ? cell.value.toString() : ''
+  //             maxLength = Math.max(maxLength, cellValue.length)
+  //           })
+  //         }
+  //         column.width = maxLength + 2
+  //       })
 
-        // Generate filename with current date
-        const dateStr = new Date().toISOString().split('T')[0]
-        const fileName = `transaction_history_${dateStr}.xlsx`
+  //       // Generate filename with current date
+  //       const dateStr = new Date().toISOString().split('T')[0]
+  //       const fileName = `transaction_history_${dateStr}.xlsx`
 
-        // Download file
-        const buffer = await workbook.xlsx.writeBuffer()
-        const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })
-        const link = document.createElement("a")
-        link.href = URL.createObjectURL(blob)
-        link.download = fileName
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-      }
-    } catch (err) {
-      console.error("Error exporting to Excel:", err)
-      setError("Failed to export transactions. Please try again.")
-    }
-  }
+  //       // Download file
+  //       const buffer = await workbook.xlsx.writeBuffer()
+  //       const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })
+  //       const link = document.createElement("a")
+  //       link.href = URL.createObjectURL(blob)
+  //       link.download = fileName
+  //       document.body.appendChild(link)
+  //       link.click()
+  //       document.body.removeChild(link)
+  //     }
+  //   } catch (err) {
+  //     console.error("Error exporting to Excel:", err)
+  //     setError("Failed to export transactions. Please try again.")
+  //   }
+  // }
 
   // Export transactions to PDF
-  const exportToPDF = async () => {
-    try {
-      console.log("Starting PDF export...") // Debug log
+  // const exportToPDF = async () => {
+  //   try {
+  //     console.log("Starting PDF export...") // Debug log
 
-      // Build query parameters for export (without pagination)
-      const params = new URLSearchParams()
-      if (transactionType !== "all") params.append("type", transactionType)
-      if (status !== "all") params.append("status", status)
-      if (startDate) params.append("startDate", startDate)
-      if (endDate) params.append("endDate", endDate)
-      if (search) params.append("search", search)
+  //     // Build query parameters for export (without pagination)
+  //     const params = new URLSearchParams()
+  //     if (transactionType !== "all") params.append("type", transactionType)
+  //     if (status !== "all") params.append("status", status)
+  //     if (startDate) params.append("startDate", startDate)
+  //     if (endDate) params.append("endDate", endDate)
+  //     if (search) params.append("search", search)
 
-      const token = localStorage.getItem("clientToken")
-      console.log("Making API request...") // Debug log
+  //     const token = localStorage.getItem("clientToken")
+  //     console.log("Making API request...") // Debug log
 
-      const response = await axios.get(`${API_BASE_URL}/api/transactions/export?${params.toString()}`, {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      })
+  //     const response = await axios.get(`${API_BASE_URL}/api/transactions/export?${params.toString()}`, {
+  //       headers: {
+  //         Authorization: `Bearer ${token}`
+  //       }
+  //     })
 
-      console.log("API response:", response.data) // Debug log
+  //     console.log("API response:", response.data) // Debug log
 
-      if (response.data.success) {
-        const transactions = response.data.data
-        console.log("Transactions data:", transactions) // Debug log
+  //     if (response.data.success) {
+  //       const transactions = response.data.data
+  //       console.log("Transactions data:", transactions) // Debug log
 
-        // Create PDF document
-        const doc = new jsPDF()
-        console.log("Created PDF document") // Debug log
+  //       // Create PDF document
+  //       const doc = new jsPDF()
+  //       console.log("Created PDF document") // Debug log
 
-        // Add title
-        doc.setFontSize(16)
-        doc.text("Transaction History", 14, 15)
+  //       // Add title
+  //       doc.setFontSize(16)
+  //       doc.text("Transaction History", 14, 15)
 
-        // Add filters info if any
-        let yPos = 25
-        if (transactionType !== "all" || status !== "all" || startDate || endDate || search) {
-          doc.setFontSize(10)
-          doc.text(`Filters applied: ${[
-            transactionType !== "all" ? `Type: ${transactionType}` : "",
-            status !== "all" ? `Status: ${status}` : "",
-            startDate ? `From: ${startDate}` : "",
-            endDate ? `To: ${endDate}` : "",
-            search ? `Search: ${search}` : ""
-          ].filter(Boolean).join(", ")}`, 14, yPos)
-          yPos += 10
-        }
+  //       // Add filters info if any
+  //       let yPos = 25
+  //       if (transactionType !== "all" || status !== "all" || startDate || endDate || search) {
+  //         doc.setFontSize(10)
+  //         doc.text(`Filters applied: ${[
+  //           transactionType !== "all" ? `Type: ${transactionType}` : "",
+  //           status !== "all" ? `Status: ${status}` : "",
+  //           startDate ? `From: ${startDate}` : "",
+  //           endDate ? `To: ${endDate}` : "",
+  //           search ? `Search: ${search}` : ""
+  //         ].filter(Boolean).join(", ")}`, 14, yPos)
+  //         yPos += 10
+  //       }
 
-        // Generate date
-        const dateStr = new Date().toLocaleDateString()
-        doc.setFontSize(10)
-        doc.text(`Generated on: ${dateStr}`, 14, yPos)
+  //       // Generate date
+  //       const dateStr = new Date().toLocaleDateString()
+  //       doc.setFontSize(10)
+  //       doc.text(`Generated on: ${dateStr}`, 14, yPos)
 
-        // Create table with proper structure including serial numbers
-        let currentY = yPos + 15
-        const lineHeight = 6 // Increased line height
-        const pageHeight = doc.internal.pageSize.height
-        const marginLeft = 10 // Reduced left margin
-        const tableWidth = 182 // Increased table width
-        const colWidths = [12, 38, 18, 35, 22, 35, 22] // Adjusted column widths
-        let colPositions = [marginLeft]
+  //       // Create table with proper structure including serial numbers
+  //       let currentY = yPos + 15
+  //       const lineHeight = 6 // Increased line height
+  //       const pageHeight = doc.internal.pageSize.height
+  //       const marginLeft = 10 // Reduced left margin
+  //       const tableWidth = 182 // Increased table width
+  //       const colWidths = [12, 38, 18, 35, 22, 35, 22] // Adjusted column widths
+  //       let colPositions = [marginLeft]
 
-        // Calculate column positions
-        for (let i = 0; i < colWidths.length - 1; i++) {
-          colPositions.push(colPositions[i] + colWidths[i])
-        }
+  //       // Calculate column positions
+  //       for (let i = 0; i < colWidths.length - 1; i++) {
+  //         colPositions.push(colPositions[i] + colWidths[i])
+  //       }
 
-        // Function to draw table borders
-        const drawTableBorders = (startY: number, endY: number) => {
-          // Vertical lines
-          colPositions.forEach(pos => {
-            doc.line(pos, startY, pos, endY)
-          })
-          doc.line(colPositions[colPositions.length - 1] + colWidths[colWidths.length - 1], startY,
-            colPositions[colPositions.length - 1] + colWidths[colWidths.length - 1], endY)
+  //       // Function to draw table borders
+  //       const drawTableBorders = (startY: number, endY: number) => {
+  //         // Vertical lines
+  //         colPositions.forEach(pos => {
+  //           doc.line(pos, startY, pos, endY)
+  //         })
+  //         doc.line(colPositions[colPositions.length - 1] + colWidths[colWidths.length - 1], startY,
+  //           colPositions[colPositions.length - 1] + colWidths[colWidths.length - 1], endY)
 
-          // Horizontal lines
-          doc.line(marginLeft, startY, marginLeft + tableWidth, startY)
-          doc.line(marginLeft, endY, marginLeft + tableWidth, endY)
-        }
+  //         // Horizontal lines
+  //         doc.line(marginLeft, startY, marginLeft + tableWidth, startY)
+  //         doc.line(marginLeft, endY, marginLeft + tableWidth, endY)
+  //       }
 
-        // Draw table header
-        doc.setFillColor(66, 66, 66)
-        doc.rect(marginLeft, currentY, tableWidth, lineHeight, 'F')
+  //       // Draw table header
+  //       doc.setFillColor(66, 66, 66)
+  //       doc.rect(marginLeft, currentY, tableWidth, lineHeight, 'F')
 
-        doc.setTextColor(255, 255, 255)
-        doc.setFontSize(8) // Reduced font size
-        doc.setFont('', 'bold')
+  //       doc.setTextColor(255, 255, 255)
+  //       doc.setFontSize(8) // Reduced font size
+  //       doc.setFont('', 'bold')
 
-        const headers = ['S.No', 'Date & Time', 'Type', 'Description', 'Amount', 'Account', 'Status']
-        headers.forEach((header, index) => {
-          doc.text(header, colPositions[index] + 1, currentY + 5) // Better positioning
-        })
+  //       const headers = ['S.No', 'Date & Time', 'Type', 'Description', 'Amount', 'Account', 'Status']
+  //       headers.forEach((header, index) => {
+  //         doc.text(header, colPositions[index] + 1, currentY + 5) // Better positioning
+  //       })
 
-        const headerEndY = currentY + lineHeight
-        currentY = headerEndY
+  //       const headerEndY = currentY + lineHeight
+  //       currentY = headerEndY
 
-        // Draw header borders
-        drawTableBorders(headerEndY - lineHeight, headerEndY)
+  //       // Draw header borders
+  //       drawTableBorders(headerEndY - lineHeight, headerEndY)
 
-        // Draw table rows
-        doc.setTextColor(0, 0, 0)
-        doc.setFont('', 'normal')
-        doc.setFontSize(7) // Smaller font for data
+  //       // Draw table rows
+  //       doc.setTextColor(0, 0, 0)
+  //       doc.setFont('', 'normal')
+  //       doc.setFontSize(7) // Smaller font for data
 
-        transactions.forEach((transaction: Transaction, index: number) => {
-          if (currentY > pageHeight - 30) {
-            // Add page break
-            doc.addPage()
-            currentY = 20
+  //       transactions.forEach((transaction: Transaction, index: number) => {
+  //         if (currentY > pageHeight - 30) {
+  //           // Add page break
+  //           doc.addPage()
+  //           currentY = 20
 
-            // Redraw header on new page
-            doc.setFillColor(66, 66, 66)
-            doc.rect(marginLeft, currentY, tableWidth, lineHeight, 'F')
+  //           // Redraw header on new page
+  //           doc.setFillColor(66, 66, 66)
+  //           doc.rect(marginLeft, currentY, tableWidth, lineHeight, 'F')
 
-            doc.setTextColor(255, 255, 255)
-            doc.setFontSize(8)
-            doc.setFont('', 'bold')
+  //           doc.setTextColor(255, 255, 255)
+  //           doc.setFontSize(8)
+  //           doc.setFont('', 'bold')
 
-            headers.forEach((header, index) => {
-              doc.text(header, colPositions[index] + 1, currentY + 5)
-            })
+  //           headers.forEach((header, index) => {
+  //             doc.text(header, colPositions[index] + 1, currentY + 5)
+  //           })
 
-            drawTableBorders(currentY, currentY + lineHeight)
-            currentY += lineHeight
+  //           drawTableBorders(currentY, currentY + lineHeight)
+  //           currentY += lineHeight
 
-            doc.setTextColor(0, 0, 0)
-            doc.setFont('', 'normal')
-            doc.setFontSize(7)
-          }
+  //           doc.setTextColor(0, 0, 0)
+  //           doc.setFont('', 'normal')
+  //           doc.setFontSize(7)
+  //         }
 
-          // Alternate row colors
-          if (index % 2 === 0) {
-            doc.setFillColor(248, 249, 250)
-            doc.rect(marginLeft, currentY, tableWidth, lineHeight, 'F')
-          }
+  //         // Alternate row colors
+  //         if (index % 2 === 0) {
+  //           doc.setFillColor(248, 249, 250)
+  //           doc.rect(marginLeft, currentY, tableWidth, lineHeight, 'F')
+  //         }
 
-          // Format date and time properly
-          let formattedDateTime = ''
-          if (transaction.formattedDate) {
-            formattedDateTime = transaction.formattedDate
-          } else if (transaction.date) {
-            const date = new Date(transaction.date)
-            formattedDateTime = date.toLocaleString('en-US', {
-              month: 'short',
-              day: '2-digit',
-              year: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: true
-            })
-          }
+  //         // Format date and time properly
+  //         let formattedDateTime = ''
+  //         if (transaction.formattedDate) {
+  //           formattedDateTime = transaction.formattedDate
+  //         } else if (transaction.date) {
+  //           const date = new Date(transaction.date)
+  //           formattedDateTime = date.toLocaleString('en-US', {
+  //             month: 'short',
+  //             day: '2-digit',
+  //             year: 'numeric',
+  //             hour: '2-digit',
+  //             minute: '2-digit',
+  //             hour12: true
+  //           })
+  //         }
 
-          // Add row data including serial number
-          const rowData = [
-            (index + 1).toString(),
-            formattedDateTime,
-            transaction.type || '',
-            transaction.description || '',
-            transaction.amount || '',
-            transaction.account || '',
-            transaction.status || ''
-          ]
+  //         // Add row data including serial number
+  //         const rowData = [
+  //           (index + 1).toString(),
+  //           formattedDateTime,
+  //           transaction.type || '',
+  //           transaction.description || '',
+  //           transaction.amount || '',
+  //           transaction.account || '',
+  //           transaction.status || ''
+  //         ]
 
-          rowData.forEach((data, colIndex) => {
-            let text = data.toString()
+  //         rowData.forEach((data, colIndex) => {
+  //           let text = data.toString()
 
-            // Better text truncation based on actual column width
-            const maxWidth = colWidths[colIndex] - 2 // Leave 2 units padding
-            const charWidth = 1.2 // Approximate character width for font size 7
-            const maxChars = Math.floor(maxWidth / charWidth)
+  //           // Better text truncation based on actual column width
+  //           const maxWidth = colWidths[colIndex] - 2 // Leave 2 units padding
+  //           const charWidth = 1.2 // Approximate character width for font size 7
+  //           const maxChars = Math.floor(maxWidth / charWidth)
 
-            if (text.length > maxChars) {
-              text = text.substring(0, maxChars - 3) + '...'
-            }
+  //           if (text.length > maxChars) {
+  //             text = text.substring(0, maxChars - 3) + '...'
+  //           }
 
-            // Better text positioning - center vertically in cell
-            doc.text(text, colPositions[colIndex] + 1, currentY + 5)
-          })
+  //           // Better text positioning - center vertically in cell
+  //           doc.text(text, colPositions[colIndex] + 1, currentY + 5)
+  //         })
 
-          // Draw row borders
-          drawTableBorders(currentY, currentY + lineHeight)
-          currentY += lineHeight
-        })
+  //         // Draw row borders
+  //         drawTableBorders(currentY, currentY + lineHeight)
+  //         currentY += lineHeight
+  //       })
 
-        console.log("AutoTable created") // Debug log
+  //       console.log("AutoTable created") // Debug log
 
-        // Generate filename with current date
-        const fileName = `transaction_history_${dateStr.replace(/\//g, '-')}.pdf`
+  //       // Generate filename with current date
+  //       const fileName = `transaction_history_${dateStr.replace(/\//g, '-')}.pdf`
 
-        // Download file
-        console.log("Saving PDF with filename:", fileName) // Debug log
-        doc.save(fileName)
-        console.log("PDF saved successfully") // Debug log
-      } else {
-        console.error("API response not successful:", response.data)
-        setError("Failed to fetch transaction data for PDF export")
-      }
-    } catch (err) {
-      console.error("Error exporting to PDF:", err)
-      setError("Failed to export transactions to PDF. Please try again.")
-    }
-  }
+  //       // Download file
+  //       console.log("Saving PDF with filename:", fileName) // Debug log
+  //       doc.save(fileName)
+  //       console.log("PDF saved successfully") // Debug log
+  //     } else {
+  //       console.error("API response not successful:", response.data)
+  //       setError("Failed to fetch transaction data for PDF export")
+  //     }
+  //   } catch (err) {
+  //     console.error("Error exporting to PDF:", err)
+  //     setError("Failed to export transactions to PDF. Please try again.")
+  //   }
+  // }
 
 
   return (
@@ -437,7 +439,7 @@ export default function TransactionHistory() {
               <option value="transfer">Transfers</option>
             </select>
           </div>
-          <div className="flex items-center gap-2">
+          {/* <div className="flex items-center gap-2">
             <button
               onClick={() => setShowFilters(!showFilters)}
               className="inline-flex items-center rounded-md border border-input bg-background px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
@@ -479,7 +481,7 @@ export default function TransactionHistory() {
                 </div>
               )}
             </div>
-          </div>
+          </div> */}
         </div>
         {/* Advanced Filters Panel */}
         {showFilters && (

@@ -3,7 +3,11 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { Search, Filter, Download, ChevronDown, Check, X, MoreHorizontal, Eye, Lock, Pencil } from "lucide-react"
+import { Search, 
+    // Filter, 
+    Download, 
+    // ChevronDown, 
+    Check, X, MoreHorizontal, Eye, Lock, Pencil } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -11,8 +15,8 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
+    // DropdownMenuLabel,
+    // DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -840,7 +844,7 @@ const ClientsPage = () => {
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                 />
                             </div>
-                            <div className="flex flex-wrap gap-2">
+                            {/* <div className="flex flex-wrap gap-2">
                                 <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                         <Button variant="outline" className="flex gap-1">
@@ -937,7 +941,7 @@ const ClientsPage = () => {
                                         </DropdownMenuItem>
                                     </DropdownMenuContent>
                                 </DropdownMenu>
-                            </div>
+                            </div> */}
                         </div>
 
                         {/* Applied filters */}

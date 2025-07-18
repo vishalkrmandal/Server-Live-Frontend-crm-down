@@ -3,11 +3,13 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { Search, 
+import {
+    Search,
     // Filter, 
-    Download, 
+    Download,
     // ChevronDown, 
-    Check, X, MoreHorizontal, Eye, Lock, Pencil } from "lucide-react"
+    Check, X, MoreHorizontal, Eye, Lock, Pencil
+} from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -127,9 +129,6 @@ const ClientsPage = () => {
         return `${API_BASE_URL}/${formattedPath}`;
     };
 
-    useEffect(() => {
-        fetchClients()
-    }, [])
 
     const fetchClients = async () => {
         try {
@@ -198,6 +197,12 @@ const ClientsPage = () => {
         }
     }
 
+    useEffect(() => {
+        fetchClients()
+    }, [])
+
+
+
     // Add this new function to handle client impersonation
     const handleImpersonateClient = async (client: Client) => {
         try {
@@ -243,8 +248,9 @@ const ClientsPage = () => {
 
     const handlePasswordDialog = async (client: Client) => {
         setSelectedClient(client)
-        await getClientPassword(client.id)
         setPasswordDialogOpen(true)
+        setPassword("Loading...")
+        await getClientPassword(client.id)
     }
 
     const handleUpdatePassword = async () => {
@@ -1122,7 +1128,7 @@ const ClientsPage = () => {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead>User</TableHead>
-                                        <TableHead>Password</TableHead>
+                                        <TableHead>Login Password</TableHead>
                                         <TableHead>Email Verified</TableHead>
                                         <TableHead>KYC Verified</TableHead>
                                         <TableHead>Country</TableHead>
@@ -1162,14 +1168,16 @@ const ClientsPage = () => {
                                                     </div>
                                                 </TableCell>
                                                 <TableCell>
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="icon"
-                                                        className="h-8 w-8"
-                                                        onClick={() => handlePasswordDialog(client)}
-                                                    >
-                                                        <Lock className="h-4 w-4" />
-                                                    </Button>
+                                                    <div className="flex items-center justify-center">
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            className="h-8 w-8"
+                                                            onClick={() => handlePasswordDialog(client)}
+                                                        >
+                                                            <Lock className="h-4 w-4" />
+                                                        </Button>
+                                                    </div>
                                                 </TableCell>
                                                 <TableCell>
                                                     {client.isEmailVerified ? (
@@ -1262,7 +1270,7 @@ const ClientsPage = () => {
             <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
                 <DialogContent className="sm:max-w-[425px]">
                     <DialogHeader>
-                        <DialogTitle>Update Password</DialogTitle>
+                        <DialogTitle>Update Client Login Password</DialogTitle>
                         <DialogDescription>
                             Client: {selectedClient?.firstname} {selectedClient?.lastname}
                         </DialogDescription>

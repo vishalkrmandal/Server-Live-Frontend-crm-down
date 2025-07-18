@@ -4,7 +4,12 @@
 
 import { useState, useEffect } from "react"
 import {
-    Search, Filter, Download, ChevronDown, X, MoreHorizontal, FileText, ArrowUpDown, Calendar
+    Search, 
+    Filter, 
+    // Download, 
+    ChevronDown,
+    X, MoreHorizontal, FileText, ArrowUpDown, 
+    // Calendar
 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -23,12 +28,12 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover"
-import { Calendar as CalendarComponent } from "@/components/ui/calendar"
+// import {
+//     Popover,
+//     PopoverContent,
+//     PopoverTrigger,
+// } from "@/components/ui/popover"
+// import { Calendar as CalendarComponent } from "@/components/ui/calendar"
 import { format } from "date-fns"
 import axios from "axios";
 import { toast } from "sonner"
@@ -89,8 +94,8 @@ const DepositsPage = () => {
 
     //Filters states
     const [statusOptions, setStatusOptions] = useState<string[]>([]);
-    const [planTypeOptions, setPlanTypeOptions] = useState<string[]>([]);
-    const [paymentMethodOptions, setPaymentMethodOptions] = useState<string[]>([]);
+    // const [planTypeOptions, setPlanTypeOptions] = useState<string[]>([]);
+    // const [paymentMethodOptions, setPaymentMethodOptions] = useState<string[]>([]);
 
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -188,12 +193,12 @@ const DepositsPage = () => {
     useEffect(() => {
         if (deposits.length > 0) {
             const uniqueStatuses = [...new Set(deposits.map(deposit => deposit.status))].filter(Boolean);
-            const uniquePlanTypes = [...new Set(deposits.map(deposit => deposit.planType))].filter(Boolean);
-            const uniquePaymentMethods = [...new Set(deposits.map(deposit => deposit.paymentMethod))].filter(Boolean);
+            // const uniquePlanTypes = [...new Set(deposits.map(deposit => deposit.planType))].filter(Boolean);
+            // const uniquePaymentMethods = [...new Set(deposits.map(deposit => deposit.paymentMethod))].filter(Boolean);
 
             setStatusOptions(uniqueStatuses);
-            setPlanTypeOptions(uniquePlanTypes);
-            setPaymentMethodOptions(uniquePaymentMethods);
+            // setPlanTypeOptions(uniquePlanTypes);
+            // setPaymentMethodOptions(uniquePaymentMethods);
         }
     }, [deposits]);
 
@@ -297,56 +302,56 @@ const DepositsPage = () => {
 
 
     // Handle export
-    const handleExport = async (format: string) => {
-        try {
-            const loadingToast = toast.loading(`Exporting ${format.toUpperCase()}...`);
+    // const handleExport = async (format: string) => {
+    //     try {
+    //         const loadingToast = toast.loading(`Exporting ${format.toUpperCase()}...`);
 
-            // Build query parameters for filtering
-            const params = new URLSearchParams();
-            if (searchTerm.trim()) params.append('search', searchTerm.trim());
-            if (selectedStatus) params.append('status', selectedStatus);
-            if (selectedPlanType) params.append('planType', selectedPlanType);
-            if (selectedPaymentMethod) params.append('paymentMethod', selectedPaymentMethod);
-            if (startDate) params.append('startDate', startDate.toISOString());
-            if (endDate) params.append('endDate', endDate.toISOString());
-            params.append('sortField', sortField);
-            params.append('sortOrder', sortOrder);
-            params.append('format', format);
+    //         // Build query parameters for filtering
+    //         const params = new URLSearchParams();
+    //         if (searchTerm.trim()) params.append('search', searchTerm.trim());
+    //         if (selectedStatus) params.append('status', selectedStatus);
+    //         if (selectedPlanType) params.append('planType', selectedPlanType);
+    //         if (selectedPaymentMethod) params.append('paymentMethod', selectedPaymentMethod);
+    //         if (startDate) params.append('startDate', startDate.toISOString());
+    //         if (endDate) params.append('endDate', endDate.toISOString());
+    //         params.append('sortField', sortField);
+    //         params.append('sortOrder', sortOrder);
+    //         params.append('format', format);
 
-            // Create export URL
-            const exportUrl = `${API_BASE_URL}/api/admindeposits/export?${params.toString()}`;
+    //         // Create export URL
+    //         const exportUrl = `${API_BASE_URL}/api/admindeposits/export?${params.toString()}`;
 
-            // Make authenticated request
-            const response = await axios.get(exportUrl, {
-                responseType: 'blob',
-                ...getAuthHeaders()
-            });
+    //         // Make authenticated request
+    //         const response = await axios.get(exportUrl, {
+    //             responseType: 'blob',
+    //             ...getAuthHeaders()
+    //         });
 
-            // Get filename from content-disposition header or use default
-            const contentDisposition = response.headers['content-disposition'];
-            const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-            const matches = filenameRegex.exec(contentDisposition);
-            const filename = matches && matches[1]
-                ? matches[1].replace(/['"]/g, '')
-                : `deposits_${new Date().toISOString().split('T')[0]}.${format.toLowerCase()}`;
+    //         // Get filename from content-disposition header or use default
+    //         const contentDisposition = response.headers['content-disposition'];
+    //         const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+    //         const matches = filenameRegex.exec(contentDisposition);
+    //         const filename = matches && matches[1]
+    //             ? matches[1].replace(/['"]/g, '')
+    //             : `deposits_${new Date().toISOString().split('T')[0]}.${format.toLowerCase()}`;
 
-            // Create a download link and trigger it
-            const url = window.URL.createObjectURL(new Blob([response.data]));
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', filename);
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            window.URL.revokeObjectURL(url);
+    //         // Create a download link and trigger it
+    //         const url = window.URL.createObjectURL(new Blob([response.data]));
+    //         const link = document.createElement('a');
+    //         link.href = url;
+    //         link.setAttribute('download', filename);
+    //         document.body.appendChild(link);
+    //         link.click();
+    //         link.remove();
+    //         window.URL.revokeObjectURL(url);
 
-            toast.dismiss(loadingToast);
-            toast.success(`${format.toUpperCase()} exported successfully`);
-        } catch (error) {
-            console.error('Export failed:', error);
-            toast.error(`Failed to export ${format.toUpperCase()}. Please try again.`);
-        }
-    };
+    //         toast.dismiss(loadingToast);
+    //         toast.success(`${format.toUpperCase()} exported successfully`);
+    //     } catch (error) {
+    //         console.error('Export failed:', error);
+    //         toast.error(`Failed to export ${format.toUpperCase()}. Please try again.`);
+    //     }
+    // };
 
     // Open details dialog
     const openDetails = (deposit: Deposit) => {
@@ -553,7 +558,7 @@ const DepositsPage = () => {
                                                     <SelectValue placeholder="All Statuses" />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value="all">All Statuses</SelectItem>
+                                                    <SelectItem value="all">All Status</SelectItem>
                                                     {statusOptions.map(status => (
                                                         <SelectItem key={status} value={status}>
                                                             <div className="flex items-center gap-2">
@@ -567,7 +572,7 @@ const DepositsPage = () => {
 
 
                                         {/* Plan Type Filter */}
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <Label className="text-xs font-medium text-muted-foreground mb-2 block">
                                                 Plan Type
                                             </Label>
@@ -590,10 +595,10 @@ const DepositsPage = () => {
                                                     ))}
                                                 </SelectContent>
                                             </Select>
-                                        </div>
+                                        </div> */}
 
                                         {/* Payment Method Filter */}
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <Label className="text-xs font-medium text-muted-foreground mb-2 block">
                                                 Payment Method
                                             </Label>
@@ -616,10 +621,10 @@ const DepositsPage = () => {
                                                     ))}
                                                 </SelectContent>
                                             </Select>
-                                        </div>
+                                        </div> */}
 
                                         {/* Date Range Filter */}
-                                        <div className="p-2">
+                                        {/* <div className="p-2">
                                             <Label className="text-xs font-medium text-muted-foreground mb-2 block">
                                                 Date Range
                                             </Label>
@@ -680,7 +685,7 @@ const DepositsPage = () => {
                                                     </PopoverContent>
                                                 </Popover>
                                             </div>
-                                        </div>
+                                        </div> */}
 
                                         <DropdownMenuSeparator />
                                         <div className="p-2">
@@ -698,7 +703,7 @@ const DepositsPage = () => {
 
 
                                 {/* Export Dropdown */}
-                                <DropdownMenu>
+                                {/* <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                         <Button variant="outline" className="flex items-center gap-2">
                                             <Download className="h-4 w-4" />
@@ -731,7 +736,7 @@ const DepositsPage = () => {
                                             PDF (.pdf)
                                         </DropdownMenuItem>
                                     </DropdownMenuContent>
-                                </DropdownMenu>
+                                </DropdownMenu> */}
                             </div>
                         </div>
 

@@ -50,31 +50,31 @@ const IBPartnersPage = () => {
     // const [groupDefaultTimeInput, setGroupDefaultTimeInput] = useState<string>("")
 
     // Update the formatTime function
-    const formatTime = (seconds: number): string => {
-        if (seconds === 0 || isNaN(seconds)) return "0 seconds";
+    // const formatTime = (seconds: number): string => {
+    //     if (seconds === 0 || isNaN(seconds)) return "0 seconds";
 
-        const units = [
-            { name: 'year', seconds: 365 * 24 * 60 * 60 },
-            { name: 'month', seconds: 30 * 24 * 60 * 60 },
-            { name: 'day', seconds: 24 * 60 * 60 },
-            { name: 'hour', seconds: 60 * 60 },
-            { name: 'minute', seconds: 60 },
-            { name: 'second', seconds: 1 }
-        ];
+    //     const units = [
+    //         { name: 'year', seconds: 365 * 24 * 60 * 60 },
+    //         { name: 'month', seconds: 30 * 24 * 60 * 60 },
+    //         { name: 'day', seconds: 24 * 60 * 60 },
+    //         { name: 'hour', seconds: 60 * 60 },
+    //         { name: 'minute', seconds: 60 },
+    //         { name: 'second', seconds: 1 }
+    //     ];
 
-        const parts = [];
-        let remaining = Math.floor(seconds);
+    //     const parts = [];
+    //     let remaining = Math.floor(seconds);
 
-        for (const unit of units) {
-            const count = Math.floor(remaining / unit.seconds);
-            if (count > 0) {
-                parts.push(`${count} ${unit.name}${count > 1 ? 's' : ''}`);
-                remaining -= count * unit.seconds;
-            }
-        }
+    //     for (const unit of units) {
+    //         const count = Math.floor(remaining / unit.seconds);
+    //         if (count > 0) {
+    //             parts.push(`${count} ${unit.name}${count > 1 ? 's' : ''}`);
+    //             remaining -= count * unit.seconds;
+    //         }
+    //     }
 
-        return parts.length > 0 ? parts.join(', ') : "0 seconds";
-    };
+    //     return parts.length > 0 ? parts.join(', ') : "0 seconds";
+    // };
 
     // Fetch data on component mount
     useEffect(() => {
@@ -325,7 +325,7 @@ const IBPartnersPage = () => {
                             <TableRow>
                                 <TableHead className="w-1/3 font-semibold">Level</TableHead>
                                 <TableHead className="w-1/3 font-semibold">Bonus/Lot</TableHead>
-                                <TableHead className="w-1/4 font-semibold">Default Time</TableHead>
+                                {/* <TableHead className="w-1/4 font-semibold">Default Time</TableHead> */}
                                 <TableHead className="w-1/3 text-right font-semibold">Action</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -347,7 +347,7 @@ const IBPartnersPage = () => {
                                     <TableRow key={config._id} className="hover:bg-muted/30">
                                         <TableCell className="font-medium py-4">Level {config.level}</TableCell>
                                         <TableCell className="py-4">${config.bonusPerLot.toFixed(2)}</TableCell>
-                                        <TableCell className="py-4">{formatTime(config.defaultTimeInSeconds || 0)}</TableCell>
+                                        {/* <TableCell className="py-4">{formatTime(config.defaultTimeInSeconds || 0)}</TableCell> */}
                                         <TableCell className="text-right py-4">
                                             <Button
                                                 variant="ghost"

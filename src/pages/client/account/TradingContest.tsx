@@ -1,10 +1,12 @@
 // Frontend\src\pages\client\account\TradingContest.tsx
 
 import { useState, useEffect, useCallback } from "react"
-import { Filter, Search, RefreshCw, Activity, TrendingUp, TrendingDown, ArrowUp, ArrowDown, CheckCircle, Clock } from "lucide-react"
+import { 
+    // Filter, 
+    Search, RefreshCw, Activity, TrendingUp, TrendingDown, ArrowUp, ArrowDown, CheckCircle, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+// import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 type Trade = {
     ticket: string;
@@ -64,9 +66,9 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const TradingContest = () => {
     const [activeTab, setActiveTab] = useState<"all" | "open" | "closed">("all")
     const [searchTerm, setSearchTerm] = useState("")
-    const [symbolFilter, setSymbolFilter] = useState("all")
-    const [accountFilter, setAccountFilter] = useState("all")
-    const [profitFilter, setProfitFilter] = useState("all")
+    // const [symbolFilter, setSymbolFilter] = useState("all")
+    // const [accountFilter, setAccountFilter] = useState("all")
+    // const [profitFilter, setProfitFilter] = useState("all")
     const [currentPage, setCurrentPage] = useState(1)
     const [itemsPerPage] = useState(10)
     const [isLoading, setIsLoading] = useState(false)
@@ -309,10 +311,10 @@ const TradingContest = () => {
     const currentTrades = getCurrentTrades()
 
     // Get all unique symbols for filter
-    const availableSymbols = [...new Set(currentTrades.map(trade => trade.symbol))].filter(Boolean)
+    // const availableSymbols = [...new Set(currentTrades.map(trade => trade.symbol))].filter(Boolean)
 
     // Get all unique accounts for filter (using account number, not account name)
-    const availableAccounts = [...new Set(currentTrades.map(trade => trade.account))].filter(Boolean)
+    // const availableAccounts = [...new Set(currentTrades.map(trade => trade.account))].filter(Boolean)
 
     // Filter trades
     const filteredTrades = currentTrades.filter((trade) => {
@@ -321,26 +323,27 @@ const TradingContest = () => {
             trade.account?.toLowerCase().includes(searchTerm.toLowerCase()) ||
             trade.accountName?.toLowerCase().includes(searchTerm.toLowerCase())
 
-        const symbolMatch = symbolFilter === "all" || trade.symbol === symbolFilter
-        const accountMatch = accountFilter === "all" || trade.account === accountFilter
+        // const symbolMatch = symbolFilter === "all" || trade.symbol === symbolFilter
+        // const accountMatch = accountFilter === "all" || trade.account === accountFilter
 
-        let profitMatch = true
-        if (profitFilter !== "all") {
-            const profitValue = getProfitNumber(trade.profit)
-            switch (profitFilter) {
-                case "profit":
-                    profitMatch = profitValue > 0
-                    break
-                case "loss":
-                    profitMatch = profitValue < 0
-                    break
-                case "breakeven":
-                    profitMatch = profitValue === 0
-                    break
-            }
-        }
+        // let profitMatch = true
+        // if (profitFilter !== "all") {
+        //     const profitValue = getProfitNumber(trade.profit)
+        //     switch (profitFilter) {
+        //         case "profit":
+        //             profitMatch = profitValue > 0
+        //             break
+        //         case "loss":
+        //             profitMatch = profitValue < 0
+        //             break
+        //         case "breakeven":
+        //             profitMatch = profitValue === 0
+        //             break
+        //     }
+        // }
 
-        return searchMatch && symbolMatch && accountMatch && profitMatch
+        return searchMatch
+        // && symbolMatch && accountMatch && profitMatch
     })
 
     // Pagination
@@ -390,13 +393,13 @@ const TradingContest = () => {
 
     const stats = getStatistics()
 
-    const clearFilters = () => {
-        setSearchTerm("")
-        setSymbolFilter("all")
-        setAccountFilter("all")
-        setProfitFilter("all")
-        setCurrentPage(1)
-    }
+    // const clearFilters = () => {
+    //     setSearchTerm("")
+    //     setSymbolFilter("all")
+    //     setAccountFilter("all")
+    //     setProfitFilter("all")
+    //     setCurrentPage(1)
+    // }
 
     return (
         <div className="min-h-screen transition-colors duration-200">
@@ -546,18 +549,18 @@ const TradingContest = () => {
                                         onChange={(e) => setSearchTerm(e.target.value)}
                                     />
                                 </div>
-                                <Button
+                                {/* <Button
                                     variant="outline"
                                     onClick={clearFilters}
                                     className="bg-card border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-600 transition-all duration-200"
                                 >
                                     <Filter className="mr-2 h-4 w-4" />
                                     Clear Filters
-                                </Button>
+                                </Button> */}
                             </div>
 
                             {/* Filter Dropdowns */}
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <Select value={symbolFilter} onValueChange={setSymbolFilter}>
                                     <SelectTrigger className="bg-card border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400">
                                         <SelectValue placeholder="Filter by Symbol" />
@@ -593,7 +596,7 @@ const TradingContest = () => {
                                         <SelectItem value="breakeven" className="text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700">Break Even</SelectItem>
                                     </SelectContent>
                                 </Select>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
 
@@ -739,12 +742,12 @@ const TradingContest = () => {
                                 <Activity className="h-12 w-12 text-slate-400 dark:text-slate-500" />
                             </div>
                             <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">No trades found</h3>
-                            <p className="text-slate-500 dark:text-slate-400">
+                            {/* <p className="text-slate-500 dark:text-slate-400">
                                 {searchTerm || symbolFilter !== "all" || accountFilter !== "all" || profitFilter !== "all"
                                     ? "Try adjusting your filters or search criteria."
                                     : "No trading data available at this time."
                                 }
-                            </p>
+                            </p> */}
                         </div>
                     )}
 

@@ -37,7 +37,6 @@ import { Textarea } from "@/components/ui/textarea"
 import { format } from "date-fns"
 import axios from "axios";
 import { toast } from "sonner"
-import { tr } from "date-fns/locale"
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 

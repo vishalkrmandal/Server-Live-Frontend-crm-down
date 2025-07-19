@@ -37,6 +37,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { format } from "date-fns"
 import axios from "axios";
 import { toast } from "sonner"
+import { tr } from "date-fns/locale"
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -58,6 +59,7 @@ interface Deposit {
     requestedOn: string;
     approvedOn?: string;
     rejectedOn?: string;
+    transactionId?: string;
     status: string;
     remarks?: string;
     proofOfPayment?: string | null;
@@ -170,6 +172,7 @@ const DepositsPage = () => {
                 requestedOn: item.requestedOn || item.createdAt,
                 approvedOn: item.approvedOn,
                 rejectedOn: item.rejectedOn,
+                transactionId: item.transactionId || 'Not provided',
                 status: item.status || 'Pending',
                 remarks: item.remarks || item.notes,
                 proofOfPayment: item.proofOfPayment || item.document
@@ -448,7 +451,7 @@ const DepositsPage = () => {
                 return;
             }
 
-            const loadingToast = toast.loading("Processing rejection...");
+            // const loadingToast = toast.loading("Processing rejection...");
 
             await axios.post(`${API_BASE_URL}/api/admindeposits/${selectedDeposit.id}/reject`, {
                 remarks: rejectRemarks
@@ -469,7 +472,7 @@ const DepositsPage = () => {
             setRejectOpen(false);
             // Clear the selected deposit
             setSelectedDeposit(null);
-            toast.dismiss(loadingToast);
+            // toast.dismiss(loadingToast);
             toast.success("Deposit rejected successfully.");
         } catch (error) {
             console.error('Error rejecting deposit:', error);
@@ -1210,7 +1213,7 @@ const DepositsPage = () => {
                                         <div className="flex items-center gap-3 mb-2">
                                             <Avatar className="h-10 w-10">
                                                 <AvatarImage alt={selectedDeposit.user.name} />
-                                                <AvatarFallback>{selectedDeposit.user.name?.charAt(0)}</AvatarFallback>
+                                                <AvatarFallback>{selectedDeposit.user.name?.charAt(0).toLocaleUpperCase()}</AvatarFallback>
                                             </Avatar>
                                             <div>
                                                 <div className="font-medium">{selectedDeposit.user.name}</div>
@@ -1241,9 +1244,13 @@ const DepositsPage = () => {
                                 </div>
 
                                 <div className="space-y-3">
-                                    <div>
+                                     <div>
                                         <div className="text-sm font-medium mb-1 text-muted-foreground">Status</div>
                                         <div>{getStatusBadge(selectedDeposit.status)}</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-sm font-medium mb-1 text-muted-foreground">Transaction ID</div>
+                                        <div className="text-sm">{selectedDeposit.transactionId}</div>
                                     </div>
 
                                     <div>

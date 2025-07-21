@@ -28,7 +28,7 @@ import {
     Clock,
     X,
     Banknote,
-    Building2
+    // Building2
 } from "lucide-react";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -131,7 +131,12 @@ const IBWithdrawal = () => {
 
         } catch (error) {
             console.error('Error fetching data:', error);
-            toast.error('Failed to load data');
+            if (typeof error === "object" && error !== null && "response" in error) {
+                // @ts-ignore
+                toast.info(error.response?.data?.message || '');
+            } else {
+                toast.error('Failed to load data');
+            }
         } finally {
             setLoading(false);
         }
@@ -327,13 +332,13 @@ const IBWithdrawal = () => {
                         <div className="space-y-3">
                             <Label>Withdrawal Method</Label>
                             <RadioGroup value={withdrawalMethod} onValueChange={setWithdrawalMethod}>
-                                <div className="flex items-center space-x-2">
+                                {/* <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="bank" id="bank" />
                                     <Label htmlFor="bank" className="flex items-center gap-2 cursor-pointer">
                                         <Building2 className="h-4 w-4" />
                                         Bank Transfer
                                     </Label>
-                                </div>
+                                </div> */}
                                 <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="wallet" id="wallet" />
                                     <Label htmlFor="wallet" className="flex items-center gap-2 cursor-pointer">

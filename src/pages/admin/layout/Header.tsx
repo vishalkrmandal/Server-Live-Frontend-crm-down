@@ -21,6 +21,8 @@ import {
   ChevronDown,
   X,
 } from "lucide-react"
+
+
 // import NotificationDropdown from "@/components/notifications/NotificationDropdown"
 
 interface HeaderProps {
@@ -227,6 +229,7 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
               )}
             </div>
           </button>
+
 
           {/* Notifications */}
           {/* <div className="relative" ref={notificationRef}>

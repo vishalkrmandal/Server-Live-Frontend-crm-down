@@ -576,7 +576,9 @@ const WithdrawalsPage = () => {
 
                                         <div className="p-2">
                                             <p className="text-xs font-medium mb-1">Status</p>
-                                            <Select value={selectedStatus || ""} onValueChange={setSelectedStatus}>
+                                            <Select value={selectedStatus || "all"} onValueChange={(value) => {
+                                                setSelectedStatus(value === "all" ? null : value);
+                                            }}>
                                                 <SelectTrigger className="w-full">
                                                     <SelectValue placeholder="All Status" />
                                                 </SelectTrigger>
@@ -639,7 +641,7 @@ const WithdrawalsPage = () => {
                                         </div> */}
 
                                         <DropdownMenuSeparator />
-                                        {/* <DropdownMenuItem onClick={() => {
+                                        <DropdownMenuItem onClick={() => {
                                             setSelectedStatus(null)
                                             setSelectedPaymentMethod(null)
                                             setSelectedPlanType(null)
@@ -648,7 +650,7 @@ const WithdrawalsPage = () => {
                                         }}>
                                             <X className="mr-2 h-4 w-4" />
                                             Reset Filters
-                                        </DropdownMenuItem> */}
+                                        </DropdownMenuItem>
                                     </DropdownMenuContent>
                                 </DropdownMenu>
 

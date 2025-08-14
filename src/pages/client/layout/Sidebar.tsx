@@ -242,7 +242,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
             <img
               src="/logo-removebg.png"
               alt="TestCRM"
-              className="h-6 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
+              className="h-8 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
             />
           ) : (
             <BarChart2 className="h-8 w-8 text-gray-800 dark:text-white transition-all duration-500 ease-in-out" />

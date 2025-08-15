@@ -851,7 +851,7 @@ const TradeCommission = () => {
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white font-medium">
                                             {partner.userId ?
-                                                `${partner.userId.firstname || 'N/A'} ${partner.userId.lastname || 'N/A'}`
+                                                `${partner.userId.firstname.charAt(0) || 'N/A'} ${partner.userId.lastname || 'N/A'}`
                                                 : 'User Not Found'
                                             }
                                         </div>

@@ -237,11 +237,13 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
       <div className="flex h-16 items-center justify-center border-gray-200 dark:border-gray-700 transition-all duration-500 ease-in-out flex-shrink-0">
         <div className={`transition-all duration-500 ease-in-out ${shouldShowExpanded ? 'opacity-100 scale-100' : 'opacity-100 scale-100'}`}>
           {shouldShowExpanded ? (
-            <img
-              src="/logo-removebg.png"
-              alt="TestCRM"
-              className="h-6 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
-            />
+            <div className="flex items-center space-x-2 gap-0.5 text-gray-800 dark:text-white font-bold text-xl ">
+              <img
+                src="/logo-removebg.png"
+                alt="KiteForex Logo"
+                className="h-8 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
+              /> KiteForex
+            </div>
           ) : (
             <BarChart2 className="h-8 w-8 text-gray-800 dark:text-white transition-all duration-500 ease-in-out" />
           )}

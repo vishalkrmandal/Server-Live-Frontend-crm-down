@@ -1,6 +1,6 @@
 // Frontend\src\pages\client\account\OpenNewAccount.tsx
 
-import { AlertCircle, Check, ChevronLeft, ChevronRight, Loader2, Info, TrendingUp } from "lucide-react"
+import { AlertCircle, Check, ChevronLeft, ChevronRight, Loader2, Info, TrendingUp, EyeOff, Eye } from "lucide-react"
 import { useEffect, useState, useCallback } from "react"
 import axios from "axios"
 import { toast } from "sonner";
@@ -32,12 +32,37 @@ export default function OpenNewAccount() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
   const [formValues, setFormValues] = useState({
     leverage: "",
     accountType: "",
-    platform: "Fxcentrum Real"
+    platform: "Fxcentrum Real",
+    customMT5Account: false,
+    mt5Account: "",
+    customPasswords: false,
+    investorPassword: "",
+    masterPassword: ""
   });
-  const navigate = useNavigate();
+  const [showPasswords, setShowPasswords] = useState({
+    investor: false,
+    master: false
+  });
+
+
+  const validatePassword = (password: string) => {
+    return {
+      length: password.length >= 8,
+      uppercase: /[A-Z]/.test(password),
+      lowercase: /[a-z]/.test(password),
+      number: /[0-9]/.test(password),
+      special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>?]/.test(password)
+    };
+  };
+
+  const isPasswordValid = (password: string) => {
+    const validation = validatePassword(password);
+    return Object.values(validation).every(Boolean);
+  };
 
   // Fetch data with better error handling
   const fetchData = useCallback(async () => {
@@ -100,11 +125,12 @@ export default function OpenNewAccount() {
     toast.success(`${group.name} account type selected`);
   }, []);
 
-  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
-    const { id, value } = e.target;
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const target = e.target as HTMLInputElement | HTMLSelectElement;
+    const { id, value, type } = target;
     setFormValues(prev => ({
       ...prev,
-      [id]: value
+      [id]: type === 'checkbox' ? (target as HTMLInputElement).checked : value
     }));
   }, []);
 
@@ -112,7 +138,12 @@ export default function OpenNewAccount() {
     setFormValues({
       leverage: "",
       accountType: "",
-      platform: "Fxcentrum Real"
+      platform: "Fxcentrum Real",
+      customMT5Account: false,
+      mt5Account: "",
+      customPasswords: false,
+      investorPassword: "",
+      masterPassword: ""
     });
     setSelectedGroup(null);
   }, []);
@@ -125,6 +156,24 @@ export default function OpenNewAccount() {
     if (!formValues.leverage) {
       toast.error("Please select leverage");
       return false;
+    }
+    if (formValues.customMT5Account && !formValues.mt5Account) {
+      toast.error("Please enter MT5 account number");
+      return false;
+    }
+    if (formValues.customPasswords) {
+      if (!formValues.investorPassword || !formValues.masterPassword) {
+        toast.error("Please enter both investor and master passwords");
+        return false;
+      }
+      if (!isPasswordValid(formValues.investorPassword)) {
+        toast.error("Investor password does not meet requirements");
+        return false;
+      }
+      if (!isPasswordValid(formValues.masterPassword)) {
+        toast.error("Master password does not meet requirements");
+        return false;
+      }
     }
     return true;
   };
@@ -152,7 +201,17 @@ export default function OpenNewAccount() {
 
     } catch (error) {
       console.error("Error creating account:", error);
-      toast.error("Failed to create account. Please try again.");
+
+      // Get error message from API if available, otherwise fallback
+      let errorMessage = "Failed to create account. Please try again.";
+      if (typeof error === "object" && error !== null && "response" in error) {
+        const err = error as { response?: { data?: { message?: string; error?: string } } };
+        errorMessage = err.response?.data?.message ||
+          err.response?.data?.error ||
+          errorMessage;
+      }
+
+      toast.error(errorMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -459,7 +518,147 @@ export default function OpenNewAccount() {
                 Fxcentrum Real
               </div>
             </div>
+
+            {/* Custom MT5 Account Checkbox */}
+            <div className="space-y-4 col-span-full">
+              <div className="flex items-center space-x-3">
+                <input
+                  type="checkbox"
+                  id="customMT5Account"
+                  checked={formValues.customMT5Account}
+                  onChange={handleInputChange}
+                  className="h-4 w-4 text-primary focus:ring-primary border-input rounded"
+                />
+                <label htmlFor="customMT5Account" className="text-sm font-medium">
+                  Use Custom MT5 Account Number
+                </label>
+              </div>
+
+              {/* MT5 Account Input - shown only when checkbox is checked */}
+              {formValues.customMT5Account && (
+                <div className="space-y-2">
+                  <label htmlFor="mt5Account" className="block text-sm font-medium">
+                    MT5 Account Number
+                  </label>
+                  <input
+                    type="text"
+                    id="mt5Account"
+                    value={formValues.mt5Account}
+                    onChange={handleInputChange}
+                    placeholder="Enter MT5 account number"
+                    className="w-full rounded-md border border-input bg-background px-4 py-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
+                    required={formValues.customMT5Account}
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Custom Passwords Checkbox */}
+            <div className="space-y-4 col-span-full">
+              <div className="flex items-center space-x-3">
+                <input
+                  type="checkbox"
+                  id="customPasswords"
+                  checked={formValues.customPasswords}
+                  onChange={handleInputChange}
+                  className="h-4 w-4 text-primary focus:ring-primary border-input rounded"
+                />
+                <label htmlFor="customPasswords" className="text-sm font-medium">
+                  Set Custom Investor and Master Passwords
+                </label>
+              </div>
+
+              {/* Password Inputs - shown only when checkbox is checked */}
+              {formValues.customPasswords && (
+                <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2">
+                  {/* Investor Password */}
+                  <div className="space-y-2">
+                    <label htmlFor="investorPassword" className="block text-sm font-medium">
+                      Investor Password
+                    </label>
+                    <div className="relative">
+                      <input
+                        type={showPasswords.investor ? "text" : "password"}
+                        id="investorPassword"
+                        value={formValues.investorPassword}
+                        onChange={handleInputChange}
+                        placeholder="Enter investor password"
+                        className="w-full rounded-md border border-input bg-background px-4 py-3 pr-10 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
+                        required={formValues.customPasswords}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPasswords(prev => ({ ...prev, investor: !prev.investor }))}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      >
+                        {showPasswords.investor ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                    {/* Password requirements for investor */}
+                    {formValues.investorPassword && (
+                      <div className="text-xs space-y-1">
+                        {Object.entries(validatePassword(formValues.investorPassword)).map(([key, valid]) => (
+                          <div key={key} className={`flex items-center space-x-1 ${valid ? 'text-green-600' : 'text-red-600'}`}>
+                            <span>{valid ? '✓' : '✗'}</span>
+                            <span>
+                              {key === 'length' && 'At least 8 characters'}
+                              {key === 'uppercase' && 'One uppercase letter'}
+                              {key === 'lowercase' && 'One lowercase letter'}
+                              {key === 'number' && 'One number'}
+                              {key === 'special' && 'One special character'}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Master Password */}
+                  <div className="space-y-2">
+                    <label htmlFor="masterPassword" className="block text-sm font-medium">
+                      Master Password
+                    </label>
+                    <div className="relative">
+                      <input
+                        type={showPasswords.master ? "text" : "password"}
+                        id="masterPassword"
+                        value={formValues.masterPassword}
+                        onChange={handleInputChange}
+                        placeholder="Enter master password"
+                        className="w-full rounded-md border border-input bg-background px-4 py-3 pr-10 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
+                        required={formValues.customPasswords}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPasswords(prev => ({ ...prev, master: !prev.master }))}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      >
+                        {showPasswords.master ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                    {/* Password requirements for master */}
+                    {formValues.masterPassword && (
+                      <div className="text-xs space-y-1">
+                        {Object.entries(validatePassword(formValues.masterPassword)).map(([key, valid]) => (
+                          <div key={key} className={`flex items-center space-x-1 ${valid ? 'text-green-600' : 'text-red-600'}`}>
+                            <span>{valid ? '✓' : '✗'}</span>
+                            <span>
+                              {key === 'length' && 'At least 8 characters'}
+                              {key === 'uppercase' && 'One uppercase letter'}
+                              {key === 'lowercase' && 'One lowercase letter'}
+                              {key === 'number' && 'One number'}
+                              {key === 'special' && 'One special character'}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
+
 
           {/* Info Alert */}
           <div className="rounded-lg bg-primary/10 border border-primary/20 p-4">
@@ -479,7 +678,10 @@ export default function OpenNewAccount() {
           <div className="flex gap-4">
             <button
               onClick={handleSubmit}
-              disabled={isSubmitting || !formValues.accountType || !formValues.leverage}
+              disabled={isSubmitting || !formValues.accountType || !formValues.leverage ||
+                (formValues.customMT5Account && !formValues.mt5Account) ||
+                (formValues.customPasswords && (!formValues.investorPassword || !formValues.masterPassword ||
+                  !isPasswordValid(formValues.investorPassword) || !isPasswordValid(formValues.masterPassword)))}
               className="flex-1 rounded-md bg-primary px-6 py-3 text-primary-foreground font-medium hover:bg-primary/90 bg-blue-900 disabled:opacity-90 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2"
             >
               {isSubmitting ? (

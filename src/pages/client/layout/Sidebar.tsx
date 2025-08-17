@@ -220,18 +220,70 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
       onMouseEnter={handleSidebarMouseEnter}
       onMouseLeave={handleSidebarMouseLeave}
     >
-      {/* Animated Background Layer */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900">
-        {/* Sidebar-specific animated blobs */}
+      {/* Option 1: Warm Sunset Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-pink-50 to-rose-100 dark:from-gray-900 dark:via-rose-900 dark:to-orange-900">
+        {/* Warm-toned animated blobs */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-8 left-8 w-28 h-28 bg-blue-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-blue-600/30"></div>
-          <div className="absolute top-1/3 right-6 w-24 h-24 bg-purple-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-purple-600/25"></div>
-          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-indigo-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-indigo-600/30"></div>
-          <div className="absolute bottom-12 right-10 w-20 h-20 bg-cyan-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-cyan-600/20"></div>
-          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-teal-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-teal-600/25"></div>
-          <div className="absolute top-1/2 right-8 w-16 h-16 bg-pink-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-pink-600/20"></div>
+          <div className="absolute top-8 left-8 w-28 h-28 bg-orange-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-orange-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-rose-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-rose-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-pink-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-pink-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-amber-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-amber-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-red-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-red-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-yellow-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-yellow-600/20"></div>
         </div>
       </div>
+
+      {/* Option 2: Forest/Nature Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-100 dark:from-gray-900 dark:via-emerald-900 dark:to-green-900"> */}
+      {/* Nature-toned animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-emerald-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-emerald-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-green-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-green-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-teal-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-teal-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-lime-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-lime-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-cyan-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-cyan-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-mint-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-mint-600/20"></div>
+        </div>
+      </div> */}
+
+      {/* Option 3: Purple/Violet Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-100 dark:from-gray-900 dark:via-violet-900 dark:to-purple-900"> */}
+      {/* Purple-toned animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-violet-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-violet-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-purple-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-purple-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-fuchsia-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-fuchsia-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-magenta-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-magenta-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-orchid-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-orchid-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-lavender-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-lavender-600/20"></div>
+        </div>
+      </div> */}
+
+      {/* Option 4: Ocean/Aqua Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-cyan-50 to-blue-100 dark:from-gray-900 dark:via-sky-900 dark:to-cyan-900"> */}
+      {/* Ocean-toned animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-sky-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-sky-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-cyan-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-cyan-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-blue-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-blue-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-azure-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-azure-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-teal-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-teal-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-turquoise-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-turquoise-600/20"></div>
+        </div>
+      </div> */}
+
+      {/* Option 5: Monochrome Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-slate-50 to-zinc-100 dark:from-gray-900 dark:via-slate-800 dark:to-zinc-900"> */}
+      {/* Monochrome animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-gray-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-gray-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-slate-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-slate-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-zinc-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-zinc-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-neutral-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-neutral-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-stone-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-stone-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-cool-gray-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-cool-gray-600/20"></div>
+        </div>
+      </div> */}
 
       {/* Header */}
       <div className="flex h-16 items-center justify-center border-gray-200 dark:border-gray-700 transition-all duration-500 ease-in-out flex-shrink-0">
@@ -256,14 +308,14 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
           {menuItems.map((item) => (
             <div key={item.title}>
               {/* Menu Title - Unclickable and smaller font */}
-              {/* <div className={`-my-2 px-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0'}`}>
+              <div className={`-my-2 px-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0'}`}>
                 {item.title}
-              </div> */}
+              </div>
 
               {/* Menu Items */}
-              {item.submenu ? (
-                /* Submenu Items */
-                item.submenu.map((subItem) => (
+              {/* {item.submenu ? ( */}
+              {/* Submenu Items */}
+              {/* item.submenu.map((subItem) => (
                   <li key={subItem.title} className="relative py-0.5">
                     <Link
                       to={subItem.path}
@@ -284,9 +336,9 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
                     </Link>
                   </li>
                 ))
-              ) : (
-                /* Single Menu Item */
-                <li className="relative">
+              ) : ( */}
+              {/* Single Menu Item */}
+              {/* <li className="relative">
                   <Link
                     to={item.path || "#"}
                     onClick={handleItemClick}
@@ -306,7 +358,289 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
                     </span>
                   </Link>
                 </li>
+              )} */}
+
+              {/* Option 1: Warm Sunset Theme */}
+              {item.submenu ? (
+                /* Submenu Items */
+                item.submenu.map((subItem) => (
+                  <li key={subItem.title} className="relative py-0.5">
+                    <Link
+                      to={subItem.path}
+                      onClick={handleItemClick}
+                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "bg-gradient-to-r from-orange-500 to-rose-600 text-white shadow-lg transform scale-100 font-semibold"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-orange-400 hover:to-rose-500 hover:text-white hover:shadow-md hover:scale-102"
+                        } ${shouldShowExpanded ? "" : "justify-center"}`}
+                    >
+                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "text-gray-900 dark:text-gray-100"
+                        : "text-gray-500 dark:text-gray-400"
+                        }`} />
+                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                        }`}>
+                        {subItem.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              ) : (
+                /* Single Menu Item */
+                <li className="relative">
+                  <Link
+                    to={item.path || "#"}
+                    onClick={handleItemClick}
+                    className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "bg-gradient-to-r from-orange-500 to-rose-600 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-orange-400 hover:to-rose-500 hover:text-white hover:shadow-md hover:scale-102"
+                      } ${shouldShowExpanded ? "" : "justify-center"}`}
+                  >
+                    <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "text-gray-900 dark:text-gray-100"
+                      : "text-gray-500 dark:text-gray-400"
+                      }`} />
+                    <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                      }`}>
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
               )}
+
+              {/* Option 2: Ocean Theme */}
+              {/* {item.submenu ? ( */}
+              {/* Submenu Items */}
+              {/* item.submenu.map((subItem) => (
+                  <li key={subItem.title} className="relative py-0.5">
+                    <Link
+                      to={subItem.path}
+                      onClick={handleItemClick}
+                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg transform scale-100 font-semibold"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-cyan-400 hover:to-blue-500 hover:text-white hover:shadow-md hover:scale-102"
+                        } ${shouldShowExpanded ? "" : "justify-center"}`}
+                    >
+                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "text-gray-900 dark:text-gray-100"
+                        : "text-gray-500 dark:text-gray-400"
+                        }`} />
+                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                        }`}>
+                        {subItem.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              ) : ( */}
+              {/* Single Menu Item */}
+              {/* <li className="relative">
+                  <Link
+                    to={item.path || "#"}
+                    onClick={handleItemClick}
+                    className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-cyan-400 hover:to-blue-500 hover:text-white hover:shadow-md hover:scale-102"
+                      } ${shouldShowExpanded ? "" : "justify-center"}`}
+                  >
+                    <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "text-gray-900 dark:text-gray-100"
+                      : "text-gray-500 dark:text-gray-400"
+                      }`} />
+                    <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                      }`}>
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              )} */}
+
+              {/* Option 3: Forest Theme */}
+              {/* {item.submenu ? ( */}
+              {/* Submenu Items */}
+              {/* item.submenu.map((subItem) => (
+                  <li key={subItem.title} className="relative py-0.5">
+                    <Link
+                      to={subItem.path}
+                      onClick={handleItemClick}
+                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg transform scale-100 font-semibold"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-green-500 hover:text-white hover:shadow-md hover:scale-102"
+                        } ${shouldShowExpanded ? "" : "justify-center"}`}
+                    >
+                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "text-gray-900 dark:text-gray-100"
+                        : "text-gray-500 dark:text-gray-400"
+                        }`} />
+                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                        }`}>
+                        {subItem.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              ) : ( */}
+              {/* Single Menu Item */}
+              {/* <li className="relative">
+                  <Link
+                    to={item.path || "#"}
+                    onClick={handleItemClick}
+                    className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-green-500 hover:text-white hover:shadow-md hover:scale-102"
+                      } ${shouldShowExpanded ? "" : "justify-center"}`}
+                  >
+                    <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "text-gray-900 dark:text-gray-100"
+                      : "text-gray-500 dark:text-gray-400"
+                      }`} />
+                    <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                      }`}>
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              )} */}
+
+              {/* Option 4: Mystical Purple Theme */}
+              {/* {item.submenu ? ( */}
+              {/* Submenu Items */}
+              {/* item.submenu.map((subItem) => (
+                  <li key={subItem.title} className="relative py-0.5">
+                    <Link
+                      to={subItem.path}
+                      onClick={handleItemClick}
+                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "bg-gradient-to-r from-violet-500 to-purple-600 text-white shadow-lg transform scale-100 font-semibold"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-violet-400 hover:to-purple-500 hover:text-white hover:shadow-md hover:scale-102"
+                        } ${shouldShowExpanded ? "" : "justify-center"}`}
+                    >
+                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "text-gray-900 dark:text-gray-100"
+                        : "text-gray-500 dark:text-gray-400"
+                        }`} />
+                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                        }`}>
+                        {subItem.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              ) : ( */}
+              {/* Single Menu Item */}
+              {/* <li className="relative">
+                  <Link
+                    to={item.path || "#"}
+                    onClick={handleItemClick}
+                    className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "bg-gradient-to-r from-violet-500 to-purple-600 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-violet-400 hover:to-purple-500 hover:text-white hover:shadow-md hover:scale-102"
+                      } ${shouldShowExpanded ? "" : "justify-center"}`}
+                  >
+                    <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "text-gray-900 dark:text-gray-100"
+                      : "text-gray-500 dark:text-gray-400"
+                      }`} />
+                    <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                      }`}>
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              )} */}
+
+              {/* Option 5: Golden Hour Theme */}
+              {/* {item.submenu ? ( */}
+              {/* Submenu Items */}
+              {/* item.submenu.map((subItem) => (
+                  <li key={subItem.title} className="relative py-0.5">
+                    <Link
+                      to={subItem.path}
+                      onClick={handleItemClick}
+                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg transform scale-100 font-semibold"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-amber-400 hover:to-orange-500 hover:text-white hover:shadow-md hover:scale-102"
+                        } ${shouldShowExpanded ? "" : "justify-center"}`}
+                    >
+                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "text-gray-900 dark:text-gray-100"
+                        : "text-gray-500 dark:text-gray-400"
+                        }`} />
+                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                        }`}>
+                        {subItem.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              ) : ( */}
+              {/* Single Menu Item */}
+              {/* <li className="relative">
+                  <Link
+                    to={item.path || "#"}
+                    onClick={handleItemClick}
+                    className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-amber-400 hover:to-orange-500 hover:text-white hover:shadow-md hover:scale-102"
+                      } ${shouldShowExpanded ? "" : "justify-center"}`}
+                  >
+                    <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "text-gray-900 dark:text-gray-100"
+                      : "text-gray-500 dark:text-gray-400"
+                      }`} />
+                    <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                      }`}>
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              )} */}
+
+              {/* Option 6: Monochromatic/Professional Theme */}
+              {/* {item.submenu ? ( */}
+              {/* Submenu Items */}
+              {/* item.submenu.map((subItem) => (
+                  <li key={subItem.title} className="relative py-0.5">
+                    <Link
+                      to={subItem.path}
+                      onClick={handleItemClick}
+                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "bg-gradient-to-r from-slate-600 to-gray-700 text-white shadow-lg transform scale-100 font-semibold"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-slate-500 hover:to-gray-600 hover:text-white hover:shadow-md hover:scale-102"
+                        } ${shouldShowExpanded ? "" : "justify-center"}`}
+                    >
+                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "text-gray-900 dark:text-gray-100"
+                        : "text-gray-500 dark:text-gray-400"
+                        }`} />
+                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                        }`}>
+                        {subItem.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              ) : ( */}
+              {/* Single Menu Item */}
+              {/* <li className="relative">
+                  <Link
+                    to={item.path || "#"}
+                    onClick={handleItemClick}
+                    className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "bg-gradient-to-r from-slate-600 to-gray-700 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-slate-500 hover:to-gray-600 hover:text-white hover:shadow-md hover:scale-102"
+                      } ${shouldShowExpanded ? "" : "justify-center"}`}
+                  >
+                    <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "text-gray-900 dark:text-gray-100"
+                      : "text-gray-500 dark:text-gray-400"
+                      }`} />
+                    <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                      }`}>
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              )} */}
             </div>
 
           ))}

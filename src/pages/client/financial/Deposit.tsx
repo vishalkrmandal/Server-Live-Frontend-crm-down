@@ -146,6 +146,7 @@ export default function Deposit() {
     try {
       const response = await axios.get(`${API_BASE_URL}/api/clientdeposits/payment-methods`, getAuthHeaders());
       setPaymentMethods(response.data.data || {});
+      console.log("Payment Methods:", response.data.data);
     } catch (error) {
       toast.error("Failed to fetch payment methods");
       console.error("Error fetching payment methods:", error);
@@ -173,6 +174,14 @@ export default function Deposit() {
     setSelectedPaymentType(type);
     setSelectedMethod(null);
     setSelectedMethodDetails(null);
+    // For "Other" type, we can directly select the method if there's only one
+    if (type === 'Other' && paymentMethods['Other'] && paymentMethods['Other'].length === 1) {
+      setSelectedMethod(paymentMethods['Other'][0]._id);
+      setSelectedMethodDetails(paymentMethods['Other'][0]);
+      setStep(3);
+    } else {
+      setStep(2);
+    }
     setStep(2);
   };
 
@@ -441,8 +450,24 @@ export default function Deposit() {
                     </div>
                   )}
 
+                  {paymentMethods['Other'] && paymentMethods['Other'].length > 0 && (
+                    <div
+                      className="flex cursor-pointer items-center rounded-lg border p-4 hover:border-primary"
+                      onClick={() => selectPaymentType('Other')}
+                    >
+                      <div className="mr-4 rounded-full bg-primary/10 p-2 text-primary">
+                        <DollarSign className="h-6 w-6" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-medium">Other Payment Method</h3>
+                        <p className="text-sm text-muted-foreground">Alternative payment options</p>
+                      </div>
+                      <ArrowRight className="h-5 w-5 text-muted-foreground" />
+                    </div>
+                  )}
+
                   {Object.keys(paymentMethods)
-                    .filter(key => key !== 'Bank Account' && key !== 'Crypto Wallet')
+                    .filter(key => key !== 'Bank Account' && key !== 'Crypto Wallet' && key !== 'Other')
                     .map(type =>
                       paymentMethods[type] && paymentMethods[type].length > 0 ? (
                         <div key={type} className="space-y-3">
@@ -532,6 +557,22 @@ export default function Deposit() {
                       <h3 className="font-medium">{method.bankName}</h3>
                       <p className="text-sm text-muted-foreground">
                         {method.accountHolderName} • {method.accountNumber}
+                      </p>
+                    </div>
+                    <ArrowRight className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                ))}
+
+                {selectedPaymentType === 'Other' && paymentMethods['Other']?.map(method => (
+                  <div
+                    key={method._id}
+                    className="flex cursor-pointer items-center rounded-lg border p-4 hover:border-primary mb-3"
+                    onClick={() => selectMethod(method)}
+                  >
+                    <div className="flex-1">
+                      <h3 className="font-medium">Other Payment Method</h3>
+                      <p className="text-sm text-muted-foreground">
+                        {method.type}
                       </p>
                     </div>
                     <ArrowRight className="h-5 w-5 text-muted-foreground" />
@@ -635,7 +676,7 @@ export default function Deposit() {
                   <div>
                     <Label className="text-sm text-muted-foreground">Active/Status</Label>
                     <div className="flex items-center">
-                      <p className="text-sm">Account is</p>
+                      <p className="text-sm">Account</p>
                       <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${selectedMethodDetails?.active
                         ? 'bg-green-100 text-green-800 dark:bg-green-800/20 dark:text-green-400'
                         : 'bg-red-100 text-red-800 dark:bg-red-800/20 dark:text-red-400'
@@ -704,6 +745,16 @@ export default function Deposit() {
                     </div>
                   </>
                 )}
+
+                {selectedMethodDetails?.type === 'Other' && (
+                  <div className="space-y-2">
+                    <div>
+                      <Label className="text-sm text-muted-foreground">Payment Type</Label>
+                      <p>Other Payment Method</p>
+                    </div>
+                  </div>
+                )}
+
 
                 {selectedMethodDetails?.qrCode && (
                   <div className="col-span-2 space-y-4 mt-6">

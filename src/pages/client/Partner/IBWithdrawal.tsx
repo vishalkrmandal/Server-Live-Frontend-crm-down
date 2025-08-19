@@ -28,6 +28,7 @@ import {
     Clock,
     X,
     Banknote,
+    Building2,
     // Building2
 } from "lucide-react";
 
@@ -332,13 +333,13 @@ const IBWithdrawal = () => {
                         <div className="space-y-3">
                             <Label>Withdrawal Method</Label>
                             <RadioGroup value={withdrawalMethod} onValueChange={setWithdrawalMethod}>
-                                {/* <div className="flex items-center space-x-2">
+                                <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="bank" id="bank" />
                                     <Label htmlFor="bank" className="flex items-center gap-2 cursor-pointer">
                                         <Building2 className="h-4 w-4" />
                                         Bank Transfer
                                     </Label>
-                                </div> */}
+                                </div>
                                 <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="wallet" id="wallet" />
                                     <Label htmlFor="wallet" className="flex items-center gap-2 cursor-pointer">
@@ -524,7 +525,7 @@ const IBWithdrawal = () => {
                     </div>
                 </CardContent>
             </Card>
-        </div>
+        </div >
     );
 };
 

@@ -1,9 +1,10 @@
 // Frontend\src\pages\client\account\TradingContest.tsx
 
 import { useState, useEffect, useCallback } from "react"
-import { 
+import {
     // Filter, 
-    Search, RefreshCw, Activity, TrendingUp, TrendingDown, ArrowUp, ArrowDown, CheckCircle, Clock } from "lucide-react"
+    Search, RefreshCw, Activity, TrendingUp, TrendingDown, ArrowUp, ArrowDown, CheckCircle, Clock
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 // import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -753,7 +754,7 @@ const TradingContest = () => {
 
                     {/* Pagination */}
                     {filteredTrades.length > 0 && (
-                        <div className="p-6 border-t border-slate-200 dark:border-slate-700 bg-card">
+                        <div className="p-6 border-t border-slate-200 dark:border-slate-700 bg-card rounded-b-xl">
                             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                                 <p className="text-sm text-slate-600 dark:text-slate-400">
                                     Showing <span className="font-medium text-slate-900 dark:text-slate-100">{startIndex + 1}</span> to{" "}

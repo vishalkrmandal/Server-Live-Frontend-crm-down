@@ -785,7 +785,7 @@ export default function Withdrawal() {
                       <p className={`text-sm ${hasOpenTrades ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`}>
                         {hasOpenTrades
                           ? "Your trade is open. If you want to withdraw money, first close all your trades."
-                          : "Withdrawals are processed within 1-3 business days. Bank transfers may take additional time."
+                          : "Withdrawals are processed within 1-5 business days. Bank transfers may take additional time."
                         }
                       </p>
                     </div>

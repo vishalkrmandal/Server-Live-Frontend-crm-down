@@ -479,7 +479,7 @@ export default function Withdrawal() {
 
               <div className="mt-2 space-y-4">
                 <div className="grid grid-cols-2 gap-4">
-                  {/* <div
+                  <div
                     className={`flex cursor-pointer flex-col items-center rounded-lg border p-3 hover:border-primary ${method === 'bank' ? 'border-primary bg-primary/10' : ''}`}
                     onClick={() => selectPaymentMethod("bank")}
                   >
@@ -487,7 +487,7 @@ export default function Withdrawal() {
                       <Wallet className="h-6 w-6" />
                     </div>
                     <h3 className="mt-2 font-medium">Bank Account</h3>
-                  </div> */}
+                  </div>
 
                   <div
                     className={`flex cursor-pointer flex-col items-center rounded-lg border p-3 hover:border-primary ${method === 'ewallet' ? 'border-primary bg-primary/10' : ''}`}
@@ -507,7 +507,7 @@ export default function Withdrawal() {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="space-y-3 overflow-hidden"
+                      className="space-y-3 p-2 overflow-hidden"
                     >
                       <div>
                         <Label htmlFor="bankName">Bank Name</Label>

@@ -151,15 +151,80 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
       {/* Animated Background Layer */}
       {/* <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900"> */}
       {/* Sidebar-specific animated blobs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-8 left-8 w-28 h-28 bg-blue-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-blue-600/30"></div>
-        <div className="absolute top-1/3 right-6 w-24 h-24 bg-purple-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-purple-600/25"></div>
-        <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-indigo-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-indigo-600/30"></div>
-        <div className="absolute bottom-12 right-10 w-20 h-20 bg-cyan-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-cyan-600/20"></div>
-        <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-teal-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-teal-600/25"></div>
-        <div className="absolute top-1/2 right-8 w-16 h-16 bg-pink-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-pink-600/20"></div>
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-blue-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-blue-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-purple-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-purple-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-indigo-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-indigo-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-cyan-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-cyan-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-teal-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-teal-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-pink-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-pink-600/20"></div>
+        </div>
+      </div> */}
+
+      {/* Option 2: Forest/Nature Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-100 dark:from-gray-900 dark:via-green-900 dark:to-emerald-900">
+        {/* Nature-toned animated blobs */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-emerald-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-emerald-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-green-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-green-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-teal-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-teal-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-lime-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-lime-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-forest-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-forest-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-mint-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-mint-600/20"></div>
+        </div>
       </div>
-      {/* </div> */}
+
+      {/* Option 3: Purple/Violet Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-purple-50 via-violet-50 to-indigo-100 dark:from-gray-900 dark:via-purple-900 dark:to-violet-900"> */}
+      {/* Purple-toned animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-purple-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-purple-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-violet-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-violet-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-indigo-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-indigo-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-fuchsia-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-fuchsia-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-plum-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-plum-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-lavender-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-lavender-600/20"></div>
+        </div>
+      </div> */}
+
+      {/* Option 4: Ocean/Aqua Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-cyan-50 via-blue-50 to-teal-100 dark:from-gray-900 dark:via-cyan-900 dark:to-blue-900"> */}
+      {/* Ocean-toned animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-cyan-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-cyan-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-blue-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-blue-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-teal-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-teal-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-sky-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-sky-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-turquoise-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-turquoise-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-aqua-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-aqua-600/20"></div>
+        </div>
+      </div> */}
+
+      {/* Option 5: Monochrome Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-gray-50 to-zinc-100 dark:from-gray-900 dark:via-slate-800 dark:to-zinc-900"> */}
+      {/* Monochrome animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-slate-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-slate-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-gray-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-gray-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-zinc-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-zinc-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-neutral-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-neutral-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-stone-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-stone-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-cool-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-cool-600/20"></div>
+        </div>
+      </div> */}
+
+      {/* Option 6: Electric/Neon Gradient */}
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-lime-50 via-yellow-50 to-green-100 dark:from-gray-900 dark:via-lime-900 dark:to-yellow-900"> */}
+      {/* Electric-toned animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-lime-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-lime-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-yellow-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-yellow-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-green-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-green-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-chartreuse-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-chartreuse-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-neon-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-neon-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-electric-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-electric-600/20"></div>
+        </div>
+      </div> */}
 
       <div className="flex h-full items-center justify-between pr-4 pl-2 ">
         {/* Left Section */}

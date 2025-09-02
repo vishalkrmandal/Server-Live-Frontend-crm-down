@@ -215,7 +215,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
         ${isMobile
           ? `fixed left-0 top-0 z-50 h-full w-64 transform transition-transform duration-300 ease-in-out ${open ? 'translate-x-0' : '-translate-x-full'
           }`
-          : `${shouldShowExpanded ? "w-64" : "w-20"} transition-all duration-500 ease-in-out`
+          : `${shouldShowExpanded ? "w-56" : "w-20"} transition-all duration-500 ease-in-out`
         } 
         flex flex-col flex-shrink-0 overflow-hidden h-full bg-[#F5F5F5] dark:bg-[#111315]
       `}
@@ -223,9 +223,9 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
       onMouseLeave={handleSidebarMouseLeave}
     >
       {/* Animated Background Layer */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900">
-        {/* Sidebar-specific animated blobs */}
-        <div className="absolute inset-0 pointer-events-none">
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900"> */}
+      {/* Sidebar-specific animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-8 left-8 w-28 h-28 bg-blue-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-blue-600/30"></div>
           <div className="absolute top-1/3 right-6 w-24 h-24 bg-purple-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-purple-600/25"></div>
           <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-indigo-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-indigo-600/30"></div>
@@ -233,7 +233,22 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
           <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-teal-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-teal-600/25"></div>
           <div className="absolute top-1/2 right-8 w-16 h-16 bg-pink-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-pink-600/20"></div>
         </div>
+      </div> */}
+
+
+      {/* Option 2: Forest/Nature Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-100 dark:from-gray-900 dark:via-emerald-900 dark:to-green-900">
+        {/* Nature-toned animated blobs */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-emerald-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-emerald-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-green-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-green-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-teal-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-teal-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-lime-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-lime-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-cyan-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-cyan-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-mint-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-mint-600/20"></div>
+        </div>
       </div>
+
 
       {/* Header */}
       <div className="flex h-16 items-center justify-center border-gray-200 dark:border-gray-700 transition-all duration-500 ease-in-out flex-shrink-0">
@@ -261,10 +276,10 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
               </div> */}
 
               {/* Menu Items */}
-              {item.submenu ? (
-                /* Submenu Items */
-                item.submenu.map((subItem) => (
-                  <li key={subItem.title} className="relative py-0.5">
+              {/* {item.submenu ? ( */}
+              {/* Submenu Items */}
+              {/* item.submenu.map((subItem) => ( */}
+              {/* <li key={subItem.title} className="relative py-0.5">
                     <Link
                       to={subItem.path}
                       onClick={handleItemClick}
@@ -284,9 +299,9 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
                     </Link>
                   </li>
                 ))
-              ) : (
-                /* Single Menu Item */
-                <li className="relative">
+              ) : ( */}
+              {/* Single Menu Item */}
+              {/* <li className="relative">
                   <Link
                     to={item.path || "#"}
                     onClick={handleItemClick}
@@ -294,6 +309,54 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
 
                       ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg transform scale-100 font-semibold"
                       : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-500 hover:text-white hover:shadow-md hover:scale-102"
+                      } ${shouldShowExpanded ? "" : "justify-center"}`}
+                  >
+                    <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "text-gray-900 dark:text-gray-100"
+                      : "text-gray-500 dark:text-gray-400"
+                      }`} />
+                    <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                      }`}>
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              )} */}
+
+
+              {/* Option 3: Forest Theme */}
+              {item.submenu ? (
+                // Submenu Items
+                item.submenu.map((subItem) => (
+                  <li key={subItem.title} className="relative py-0.5">
+                    <Link
+                      to={subItem.path}
+                      onClick={handleItemClick}
+                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg transform scale-100 font-semibold"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-green-500 hover:text-white hover:shadow-md hover:scale-102"
+                        } ${shouldShowExpanded ? "" : "justify-center"}`}
+                    >
+                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                        ? "text-gray-900 dark:text-gray-100"
+                        : "text-gray-500 dark:text-gray-400"
+                        }`} />
+                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                        }`}>
+                        {subItem.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              ) : (
+                // Single Menu Item
+                <li className="relative">
+                  <Link
+                    to={item.path || "#"}
+                    onClick={handleItemClick}
+                    className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
+                      ? "bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-green-500 hover:text-white hover:shadow-md hover:scale-102"
                       } ${shouldShowExpanded ? "" : "justify-center"}`}
                   >
                     <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")

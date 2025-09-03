@@ -711,7 +711,7 @@ const TradeCommission = () => {
                                                         </div>
                                                     </TableCell> */}
                                                     <TableCell>
-                                                        <Badge variant="outline" className="bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 text-green-700">
+                                                        <Badge variant="outline" className="bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 text-green-700 whitespace-nowrap">
                                                             Level {partner.level}
                                                         </Badge>
                                                     </TableCell>

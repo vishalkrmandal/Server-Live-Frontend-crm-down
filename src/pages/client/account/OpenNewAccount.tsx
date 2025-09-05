@@ -35,7 +35,7 @@ export default function OpenNewAccount() {
   const [formValues, setFormValues] = useState({
     leverage: "",
     accountType: "",
-    platform: "Fazo Liquidity Corp"
+    platform: "Classic Global Ltd."
   });
   const navigate = useNavigate();
 
@@ -112,7 +112,7 @@ export default function OpenNewAccount() {
     setFormValues({
       leverage: "",
       accountType: "",
-      platform: "Fazo Liquidity Corp"
+      platform: "Classic Global Ltd."
     });
     setSelectedGroup(null);
   }, []);
@@ -137,7 +137,7 @@ export default function OpenNewAccount() {
     try {
       await axios.post(`${API_BASE_URL}/api/accounts/create`, {
         ...formValues,
-        platform: "Fazo Liquidity Corp"
+        platform: "Classic Global Ltd."
       }, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('clientToken')}`
@@ -456,7 +456,7 @@ export default function OpenNewAccount() {
                 Trading Platform
               </label>
               <div className="w-full rounded-md border border-input bg-muted px-4 py-3 text-sm text-muted-foreground">
-                Fazo Liquidity Corp
+                Classic Global Ltd.
               </div>
             </div>
           </div>

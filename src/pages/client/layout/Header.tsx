@@ -162,17 +162,17 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
       </div> */}
 
       {/* Option 2: Forest/Nature Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-100 dark:from-gray-900 dark:via-green-900 dark:to-emerald-900">
-        {/* Nature-toned animated blobs */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-8 left-8 w-28 h-28 bg-emerald-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-emerald-600/30"></div>
-          <div className="absolute top-1/3 right-6 w-24 h-24 bg-green-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-green-600/25"></div>
-          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-teal-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-teal-600/30"></div>
-          <div className="absolute bottom-12 right-10 w-20 h-20 bg-lime-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-lime-600/20"></div>
-          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-forest-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-forest-600/25"></div>
-          <div className="absolute top-1/2 right-8 w-16 h-16 bg-mint-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-mint-600/20"></div>
-        </div>
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-100 dark:from-gray-900 dark:via-green-900 dark:to-emerald-900"> */}
+      {/* Nature-toned animated blobs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-8 left-8 w-28 h-28 bg-emerald-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-emerald-600/30"></div>
+        <div className="absolute top-1/3 right-6 w-24 h-24 bg-green-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-green-600/25"></div>
+        <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-teal-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-teal-600/30"></div>
+        <div className="absolute bottom-12 right-10 w-20 h-20 bg-lime-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-lime-600/20"></div>
+        <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-forest-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-forest-600/25"></div>
+        <div className="absolute top-1/2 right-8 w-16 h-16 bg-mint-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-mint-600/20"></div>
       </div>
+      {/* </div> */}
 
       {/* Option 3: Purple/Violet Gradient */}
       {/* <div className="absolute inset-0 bg-gradient-to-br from-purple-50 via-violet-50 to-indigo-100 dark:from-gray-900 dark:via-purple-900 dark:to-violet-900"> */}

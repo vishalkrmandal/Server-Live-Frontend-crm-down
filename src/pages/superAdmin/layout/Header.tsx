@@ -161,7 +161,7 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
           {!isMobile && (
             <div className="hidden md:block">
               <h1 className="text-xl font-semibold">
-                Trademastersfrx SuperAdmin
+                Amlbroker SuperAdmin
               </h1>
             </div>
           )}

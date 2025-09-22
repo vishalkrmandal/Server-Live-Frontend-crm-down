@@ -4,13 +4,13 @@
 
 import { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
-import { useTheme } from "@/context/ThemeContext"
+// import { useTheme } from "@/context/ThemeContext"
 import { useAuth } from "@/hooks/useAuth"
 // import { useNotifications } from "@/context/NotificationContext"
 import {
   Menu,
-  Moon,
-  Sun,
+  // Moon,
+  // Sun,
   // Bell,
   User,
   Search,
@@ -37,7 +37,7 @@ interface UserData {
 }
 
 export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
-  const { theme, toggleTheme } = useTheme()
+  // const { theme, toggleTheme } = useTheme()
   const { user, logout, activeRole } = useAuth()
   // const {
   //   notifications,
@@ -253,7 +253,7 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
 
 
           {/* Theme Toggle */}
-          <button
+          {/* <button
             onClick={toggleTheme}
             className="group relative rounded-lg p-2 text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground active:scale-95"
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -265,7 +265,7 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
                 <Moon className="h-5 w-5 transition-transform duration-200 group-hover:-rotate-12" />
               )}
             </div>
-          </button>
+          </button> */}
 
           {/* Notifications */}
           {/* <div className="relative" ref={notificationRef}>

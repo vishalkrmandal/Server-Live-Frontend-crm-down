@@ -13,7 +13,7 @@ import {
   Home,
   Settings,
   HandshakeIcon,
-  CopyPlus,
+  // CopyPlus,
   // UsersRound,
 
 } from "lucide-react"
@@ -73,13 +73,13 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
         { title: "IB Withdrawals", path: "/admin/partner/ib-withdrawals" },
       ],
     },
-    {
-      title: "Copy Trading",
-      icon: CopyPlus,
-      submenu: [{
-        title: "Copy Request", path: "/admin/copy/copy-request"
-      }],
-    },
+    // {
+    //   title: "Copy Trading",
+    //   icon: CopyPlus,
+    //   submenu: [{
+    //     title: "Copy Request", path: "/admin/copy/copy-request"
+    //   }],
+    // },
     // {
     //   title: "Support",
     //   icon: HeadphonesIcon,
@@ -202,7 +202,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
             <img
               src="/logo-removebg.png"
               alt="Trademastersfrx"
-              className="h-6 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
+              className="h-10 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
             />
           ) : (
             <BarChart2 className="h-8 w-8 text-gray-800 dark:text-white transition-all duration-500 ease-in-out" />

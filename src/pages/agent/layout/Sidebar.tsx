@@ -183,7 +183,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
           {shouldShowExpanded ? (
             <img
               src="/logo-removebg.png"
-              alt="Trademastersfrx"
+              alt="Blackbullfx"
               className="h-6 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
             />
           ) : (

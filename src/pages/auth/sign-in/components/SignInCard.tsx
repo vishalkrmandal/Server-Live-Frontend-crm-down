@@ -349,6 +349,7 @@ export default function SignInCard({ loginType = 'client' }: SignInCardProps) {
                                     )}
                                 />
 
+
                                 <FormField
                                     control={form.control}
                                     name="password"

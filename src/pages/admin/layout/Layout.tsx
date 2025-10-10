@@ -145,14 +145,14 @@ export default function AdminLayout() {
           {/* Mobile Overlay */}
           {isMobile && sidebarOpen && (
             <div
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300"
+              className="fixed inset-0 z-[40] bg-black/50 backdrop-blur-sm transition-opacity duration-300"
               onClick={closeSidebar}
               aria-label="Close sidebar"
             />
           )}
 
           {/* Sidebar Container */}
-          <div className={`${isMobile ? 'fixed z-50' : 'relative z-10'} transition-all duration-300 ease-in-out`}>
+          <div className={`${isMobile ? 'fixed z-[50]' : 'relative z-[10]'} transition-all duration-300 ease-in-out`}>
             <Sidebar
               open={sidebarOpen}
               setOpen={setSidebarOpen}

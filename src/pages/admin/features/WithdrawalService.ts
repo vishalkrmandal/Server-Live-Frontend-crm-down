@@ -21,7 +21,6 @@ const getToken = () => localStorage.getItem('adminToken') || localStorage.getIte
 const getAuthHeaders = () => ({
     headers: {
         Authorization: `Bearer ${getToken()}`,
-        'ngrok-skip-browser-warning': 'true'
     }
 });
 
@@ -32,13 +31,27 @@ const withdrawalService = {
         return response.data
     },
 
-    approveWithdrawal: async (withdrawalId: string, data: any) => {
+    approveWithdrawal: async (withdrawalId: string, data: { remarks: string; utrNumber: string; paymentDate: string; proofDocument?: File }) => {
+        const formData = new FormData();
+        formData.append('remarks', data.remarks);
+        formData.append('utrNumber', data.utrNumber);
+        formData.append('paymentDate', data.paymentDate);
+
+        if (data.proofDocument) {
+            formData.append('proofDocument', data.proofDocument);
+        }
+
         const response = await axios.patch(
             `${API_URL}/api/adminwithdrawals/${withdrawalId}/approve`,
-            data,
-            getAuthHeaders()
-        )
-        return response.data
+            formData,
+            {
+                headers: {
+                    Authorization: `Bearer ${getToken()}`,
+                    'Content-Type': 'multipart/form-data'
+                }
+            }
+        );
+        return response.data;
     },
 
     rejectWithdrawal: async (withdrawalId: string, data: any) => {

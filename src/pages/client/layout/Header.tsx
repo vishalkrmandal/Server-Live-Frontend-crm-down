@@ -162,17 +162,17 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
       {/* </div> */}
 
       {/* Option 1: Warm Sunset Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-pink-50 to-rose-100 dark:from-gray-900 dark:via-rose-900 dark:to-orange-900">
-        {/* Warm-toned animated blobs */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-8 left-8 w-28 h-28 bg-orange-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-orange-600/30"></div>
-          <div className="absolute top-1/3 right-6 w-24 h-24 bg-rose-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-rose-600/25"></div>
-          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-pink-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-pink-600/30"></div>
-          <div className="absolute bottom-12 right-10 w-20 h-20 bg-amber-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-amber-600/20"></div>
-          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-red-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-red-600/25"></div>
-          <div className="absolute top-1/2 right-8 w-16 h-16 bg-yellow-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-yellow-600/20"></div>
-        </div>
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-pink-50 to-rose-100 dark:from-gray-900 dark:via-rose-900 dark:to-orange-900"> */}
+      {/* Warm-toned animated blobs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-8 left-8 w-28 h-28 bg-orange-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-orange-600/30"></div>
+        <div className="absolute top-1/3 right-6 w-24 h-24 bg-rose-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-rose-600/25"></div>
+        <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-pink-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-pink-600/30"></div>
+        <div className="absolute bottom-12 right-10 w-20 h-20 bg-amber-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-amber-600/20"></div>
+        <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-red-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-red-600/25"></div>
+        <div className="absolute top-1/2 right-8 w-16 h-16 bg-yellow-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-yellow-600/20"></div>
       </div>
+      {/* </div> */}
 
       <div className="flex h-full items-center justify-between pr-4 pl-2 ">
         {/* Left Section */}

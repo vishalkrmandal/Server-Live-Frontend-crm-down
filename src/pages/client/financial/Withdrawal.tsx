@@ -40,6 +40,16 @@ interface WithdrawalHistory {
   amount: number;
   accountNumber: string;
   status: "Pending" | "Approved" | "Rejected";
+  paymentProof?: {
+    utrNumber?: string;
+    paymentDate?: string;
+    proofDocument?: {
+      filename: string;
+      fileType: string;
+      fileUrl: string;
+      uploadedAt: string;
+    }
+  }
 }
 
 interface PaymentMethod {
@@ -65,6 +75,8 @@ export default function Withdrawal() {
   const [profilePaymentMethods, setProfilePaymentMethods] = useState<any>(null);
   const [availableWallets, setAvailableWallets] = useState<any[]>([]);
   const [selectedWallet, setSelectedWallet] = useState<any>(null);
+  const [selectedPaymentProof, setSelectedPaymentProof] = useState<any>(null);
+  const [isProofModalOpen, setIsProofModalOpen] = useState(false);
 
   // Bank details state
   const [bankDetails, setBankDetails] = useState<BankDetails>({
@@ -387,6 +399,21 @@ export default function Withdrawal() {
         return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-800/20 dark:text-yellow-400';
     }
   };
+
+  const handleViewPaymentProof = (withdrawal: WithdrawalHistory) => {
+    setSelectedPaymentProof(withdrawal.paymentProof);
+    setIsProofModalOpen(true);
+  };
+
+  const closeProofModal = () => {
+    setIsProofModalOpen(false);
+    setSelectedPaymentProof(null);
+  };
+
+  const openImageInNewTab = (imageUrl: string) => {
+    window.open(imageUrl, '_blank');
+  };
+
 
   return (
     <div className="space-y-6">
@@ -857,6 +884,7 @@ export default function Withdrawal() {
                   <th className="pb-2 text-left font-medium">Amount</th>
                   <th className="pb-2 text-left font-medium">Date</th>
                   <th className="pb-2 px-2 text-left font-medium">Status</th>
+                  <th className="pb-2 text-left font-medium">Payment Details</th>
                 </tr>
               </thead>
               <tbody>
@@ -876,6 +904,23 @@ export default function Withdrawal() {
                           {withdrawal.status}
                         </span>
                       </td>
+                      <td className="py-3 text-sm">
+                        {withdrawal.paymentProof && withdrawal.paymentProof.proofDocument ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleViewPaymentProof(withdrawal)}
+                            className="flex items-center gap-2"
+                          >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            View Proof
+                          </Button>
+                        ) : (
+                          <span className="text-muted-foreground text-xs">Not uploaded</span>
+                        )}
+                      </td>
                     </tr>
                   ))
                 ) : (
@@ -890,6 +935,64 @@ export default function Withdrawal() {
           )}
         </div>
       </div>
+      {/* Payment Proof Modal */}
+      {isProofModalOpen && selectedPaymentProof && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          onClick={closeProofModal}
+          style={{ margin: 0 }}
+        >
+          <div
+            className="relative w-full max-w-2xl bg-card rounded-lg shadow-lg p-6 m-4 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={closeProofModal}
+              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <h3 className="text-xl font-semibold mb-4">Payment Proof Details</h3>
+
+            <div className="space-y-4">
+              {selectedPaymentProof.utrNumber && (
+                <div>
+                  <Label className="text-sm font-medium">UTR/Transaction Number</Label>
+                  <p className="text-base mt-1">{selectedPaymentProof.utrNumber}</p>
+                </div>
+              )}
+
+              {selectedPaymentProof.paymentDate && (
+                <div>
+                  <Label className="text-sm font-medium">Payment Date</Label>
+                  <p className="text-base mt-1">{formatDate(selectedPaymentProof.paymentDate)}</p>
+                </div>
+              )}
+
+              {selectedPaymentProof.proofDocument && selectedPaymentProof.proofDocument.fileUrl && (
+                <div>
+                  <Label className="text-sm font-medium">Payment Proof</Label>
+                  <div
+                    className="mt-2 border rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity bg-muted"
+                    onClick={() => openImageInNewTab(`${API_BASE_URL}/${selectedPaymentProof.proofDocument.fileUrl.replace(/^\/+/, '')}`)}
+                  >
+                    <img
+                      src={`${API_BASE_URL}/${selectedPaymentProof.proofDocument.fileUrl.replace(/^\/+/, '')}`}
+                      alt="Payment Proof"
+                      className="w-full h-auto max-h-96 object-contain mx-auto"
+                      crossOrigin="anonymous"
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2">Click image to open in new tab</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

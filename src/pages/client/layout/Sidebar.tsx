@@ -223,9 +223,9 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
       onMouseLeave={handleSidebarMouseLeave}
     >
       {/* Animated Background Layer */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900">
-        {/* Sidebar-specific animated blobs */}
-        <div className="absolute inset-0 pointer-events-none">
+      {/* <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900"> */}
+      {/* Sidebar-specific animated blobs */}
+      {/* <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-8 left-8 w-28 h-28 bg-blue-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-blue-600/30"></div>
           <div className="absolute top-1/3 right-6 w-24 h-24 bg-purple-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-purple-600/25"></div>
           <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-indigo-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-indigo-600/30"></div>
@@ -233,13 +233,33 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
           <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-teal-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-teal-600/25"></div>
           <div className="absolute top-1/2 right-8 w-16 h-16 bg-pink-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-pink-600/20"></div>
         </div>
+      </div> */}
+
+
+      {/* Golden Hour Gradient for Sidebar */}
+      <div className="absolute inset-0 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-100 dark:from-gray-900 dark:via-amber-900 dark:to-orange-900">
+        {/* Golden hour animated blobs */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-8 left-8 w-28 h-28 bg-yellow-300/60 rounded-full mix-blend-multiply filter blur-xl animate-blob dark:bg-yellow-600/30"></div>
+          <div className="absolute top-1/3 right-6 w-24 h-24 bg-amber-300/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000 dark:bg-amber-600/25"></div>
+          <div className="absolute bottom-1/3 left-6 w-26 h-26 bg-orange-300/55 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 dark:bg-orange-600/30"></div>
+          <div className="absolute bottom-12 right-10 w-20 h-20 bg-red-300/45 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-1000 dark:bg-red-600/20"></div>
+          <div className="absolute top-2/3 left-1/3 w-18 h-18 bg-pink-300/40 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-3000 dark:bg-pink-600/25"></div>
+          <div className="absolute top-1/2 right-8 w-16 h-16 bg-yellow-300/35 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-5000 dark:bg-yellow-600/20"></div>
+        </div>
       </div>
 
       {/* Header */}
       <div className="flex h-16 items-center justify-center border-gray-200 dark:border-gray-700 transition-all duration-500 ease-in-out flex-shrink-0">
         <div className={`transition-all duration-500 ease-in-out ${shouldShowExpanded ? 'opacity-100 scale-100' : 'opacity-100 scale-100'}`}>
           {shouldShowExpanded ? (
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out">TestCRM</h2>
+            <div className="flex items-center space-x-2 gap-0.5 text-gray-800 dark:text-white font-bold text-2xl ">
+              <img
+                src="/logo-removebg.png"
+                alt="KiteForex Logo"
+                className="h-8 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
+              />
+            </div>
           ) : (
             <BarChart2 className="h-8 w-8 text-gray-800 dark:text-white transition-all duration-500 ease-in-out" />
           )}
@@ -256,40 +276,41 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
                 {item.title}
               </div> */}
 
-              {/* Menu Items */}
+              {/* Option 5: Golden Hour Theme */}
               {item.submenu ? (
-                /* Submenu Items */
-                item.submenu.map((subItem) => (
-                  <li key={subItem.title} className="relative py-0.5">
-                    <Link
-                      to={subItem.path}
-                      onClick={handleItemClick}
-                      className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
-                        ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg transform scale-100 font-semibold"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-500 hover:text-white hover:shadow-md hover:scale-102"
-                        } ${shouldShowExpanded ? "" : "justify-center"}`}
-                    >
-                      <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
-                        ? "text-gray-900 dark:text-gray-100"
-                        : "text-gray-500 dark:text-gray-400"
-                        }`} />
-                      <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
-                        }`}>
-                        {subItem.title}
-                      </span>
-                    </Link>
-                  </li>
-                ))
+                // Submenu Items
+                (
+                  item.submenu.map((subItem) => (
+                    <li key={subItem.title} className="relative py-0.5">
+                      <Link
+                        to={subItem.path}
+                        onClick={handleItemClick}
+                        className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                          ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg transform scale-100 font-semibold"
+                          : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-amber-400 hover:to-orange-500 hover:text-white hover:shadow-md hover:scale-102"
+                          } ${shouldShowExpanded ? "" : "justify-center"}`}
+                      >
+                        <subItem.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(subItem.path)
+                          ? "text-gray-900 dark:text-gray-100"
+                          : "text-gray-500 dark:text-gray-400"
+                          }`} />
+                        <span className={`ml-3 whitespace-nowrap transition-all duration-500 ease-in-out overflow-hidden ${shouldShowExpanded ? 'opacity-100 max-w-full' : 'opacity-0 max-w-0 ml-0'
+                          }`}>
+                          {subItem.title}
+                        </span>
+                      </Link>
+                    </li>
+                  ))
+                )
               ) : (
-                /* Single Menu Item */
+                // Single Menu Item
                 <li className="relative">
                   <Link
                     to={item.path || "#"}
                     onClick={handleItemClick}
                     className={`flex items-center rounded-sidebar px-3 py-2 text-sm font-medium transition-all duration-300 ease-in-out ${isActive(item.path || "")
-
-                      ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg transform scale-100 font-semibold"
-                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-500 hover:text-white hover:shadow-md hover:scale-102"
+                      ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg transform scale-100 font-semibold"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-amber-400 hover:to-orange-500 hover:text-white hover:shadow-md hover:scale-102"
                       } ${shouldShowExpanded ? "" : "justify-center"}`}
                   >
                     <item.icon className={`h-5 w-5 transition-all duration-300 ease-in-out ${isActive(item.path || "")

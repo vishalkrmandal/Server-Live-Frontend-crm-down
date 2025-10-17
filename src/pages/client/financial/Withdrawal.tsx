@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { createPortal } from 'react-dom';
 
 // Base API URL for dynamic environment support
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -905,7 +906,7 @@ export default function Withdrawal() {
                         </span>
                       </td>
                       <td className="py-3 text-sm">
-                        {withdrawal.paymentProof && withdrawal.paymentProof.proofDocument ? (
+                        {withdrawal.paymentProof ? (
                           <Button
                             variant="ghost"
                             size="sm"
@@ -935,8 +936,10 @@ export default function Withdrawal() {
           )}
         </div>
       </div>
+
+
       {/* Payment Proof Modal */}
-      {isProofModalOpen && selectedPaymentProof && (
+      {isProofModalOpen && selectedPaymentProof && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
           onClick={closeProofModal}
@@ -991,7 +994,8 @@ export default function Withdrawal() {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

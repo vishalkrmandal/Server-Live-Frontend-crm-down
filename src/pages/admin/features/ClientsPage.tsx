@@ -1268,7 +1268,6 @@ const ClientsPage = () => {
             </Card>
 
             {/* Password Dialog */}
-
             {passwordDialogOpen && createPortal(
                 <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
                     <DialogContent className="sm:max-w-[425px]">

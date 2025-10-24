@@ -299,8 +299,8 @@ export default function Withdrawal() {
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
-    if (!amount || Number(amount) < 1) {
-      toast.error("Minimum withdrawal amount is $1");
+    if (!amount || Number(amount) < 10) {
+      toast.error("Minimum withdrawal amount is $10");
       return;
     }
 
@@ -763,7 +763,7 @@ export default function Withdrawal() {
                       id="amount"
                       type="number"
                       placeholder="Enter amount"
-                      min="1"
+                      min="10"
                       value={amount}
                       onChange={handleAmountChange}
                       className="pl-8"
@@ -771,7 +771,7 @@ export default function Withdrawal() {
                     />
                   </div>
                   <div className="mt-1 flex justify-between">
-                    <p className="text-xs text-muted-foreground">Minimum withdrawal: $1</p>
+                    <p className="text-xs text-muted-foreground">Minimum withdrawal: $10</p>
                     {selectedAccountDetails && (
                       <p className="text-xs text-muted-foreground">Available: ${selectedAccountDetails.balance.toFixed(2)}</p>
                     )}
@@ -795,7 +795,7 @@ export default function Withdrawal() {
                 <Button
                   type="submit"
                   className="w-full"
-                  disabled={isSubmitting || !amount || Number(amount) < 1 || !selectedAccount}
+                  disabled={isSubmitting || !amount || Number(amount) < 10 || !selectedAccount}
                 >
                   {isSubmitting ? "Processing..." : "Request Withdrawal"}
                 </Button>

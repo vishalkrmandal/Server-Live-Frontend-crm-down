@@ -28,7 +28,7 @@ import {
     getIBConfigurationsByGroup,
     createIBConfiguration,
     updateIBConfiguration,
-    updateGroupDefaultTime
+    // updateGroupDefaultTime
 } from "@/pages/admin/Ibpartner/ibapi"
 
 const IBPartnersPage = () => {
@@ -46,35 +46,35 @@ const IBPartnersPage = () => {
     const [newBonusPerLot, setNewBonusPerLot] = useState("")
 
     // Add these state variables after the existing ones
-    const [groupDefaultTime, setGroupDefaultTime] = useState<number>(0)
-    const [groupDefaultTimeInput, setGroupDefaultTimeInput] = useState<string>("")
+    // const [groupDefaultTime, setGroupDefaultTime] = useState<number>(0)
+    // const [groupDefaultTimeInput, setGroupDefaultTimeInput] = useState<string>("")
 
     // Update the formatTime function
-    const formatTime = (seconds: number): string => {
-        if (seconds === 0 || isNaN(seconds)) return "0 seconds";
+    // const formatTime = (seconds: number): string => {
+    //     if (seconds === 0 || isNaN(seconds)) return "0 seconds";
 
-        const units = [
-            { name: 'year', seconds: 365 * 24 * 60 * 60 },
-            { name: 'month', seconds: 30 * 24 * 60 * 60 },
-            { name: 'day', seconds: 24 * 60 * 60 },
-            { name: 'hour', seconds: 60 * 60 },
-            { name: 'minute', seconds: 60 },
-            { name: 'second', seconds: 1 }
-        ];
+    //     const units = [
+    //         { name: 'year', seconds: 365 * 24 * 60 * 60 },
+    //         { name: 'month', seconds: 30 * 24 * 60 * 60 },
+    //         { name: 'day', seconds: 24 * 60 * 60 },
+    //         { name: 'hour', seconds: 60 * 60 },
+    //         { name: 'minute', seconds: 60 },
+    //         { name: 'second', seconds: 1 }
+    //     ];
 
-        const parts = [];
-        let remaining = Math.floor(seconds);
+    //     const parts = [];
+    //     let remaining = Math.floor(seconds);
 
-        for (const unit of units) {
-            const count = Math.floor(remaining / unit.seconds);
-            if (count > 0) {
-                parts.push(`${count} ${unit.name}${count > 1 ? 's' : ''}`);
-                remaining -= count * unit.seconds;
-            }
-        }
+    //     for (const unit of units) {
+    //         const count = Math.floor(remaining / unit.seconds);
+    //         if (count > 0) {
+    //             parts.push(`${count} ${unit.name}${count > 1 ? 's' : ''}`);
+    //             remaining -= count * unit.seconds;
+    //         }
+    //     }
 
-        return parts.length > 0 ? parts.join(', ') : "0 seconds";
-    };
+    //     return parts.length > 0 ? parts.join(', ') : "0 seconds";
+    // };
 
     // Fetch data on component mount
     useEffect(() => {
@@ -95,21 +95,21 @@ const IBPartnersPage = () => {
                     setIbConfigurations(safeConfigs);
 
                     // Set default time from first configuration or 0
-                    const defaultTime = safeConfigs.length > 0 ? (safeConfigs[0].defaultTimeInSeconds || 0) : 0;
-                    setGroupDefaultTime(defaultTime);
-                    setGroupDefaultTimeInput(defaultTime.toString());
+                    // const defaultTime = safeConfigs.length > 0 ? (safeConfigs[0].defaultTimeInSeconds || 0) : 0;
+                    // setGroupDefaultTime(defaultTime);
+                    // setGroupDefaultTimeInput(defaultTime.toString());
                 } else {
                     console.warn("No groups found");
                     setIbConfigurations([]);
-                    setGroupDefaultTime(0);
-                    setGroupDefaultTimeInput("0");
+                    // setGroupDefaultTime(0);
+                    // setGroupDefaultTimeInput("0");
                 }
             } catch (error: any) {
                 console.error('Error fetching initial data:', error);
                 setGroups([]);
                 setIbConfigurations([]);
-                setGroupDefaultTime(0);
-                setGroupDefaultTimeInput("0");
+                // setGroupDefaultTime(0);
+                // setGroupDefaultTimeInput("0");
                 toast.error("Failed to load initial data");
             } finally {
                 setLoading(false);
@@ -130,9 +130,9 @@ const IBPartnersPage = () => {
             setIbConfigurations(safeConfigs);
 
             // Set default time from first configuration or 0
-            const defaultTime = safeConfigs.length > 0 ? (safeConfigs[0].defaultTimeInSeconds || 0) : 0;
-            setGroupDefaultTime(defaultTime);
-            setGroupDefaultTimeInput(defaultTime.toString());
+            // const defaultTime = safeConfigs.length > 0 ? (safeConfigs[0].defaultTimeInSeconds || 0) : 0;
+            // setGroupDefaultTime(defaultTime);
+            // setGroupDefaultTimeInput(defaultTime.toString());
         } catch (error: any) {
             console.error('Error loading configurations:', error);
             setIbConfigurations([]);
@@ -143,28 +143,28 @@ const IBPartnersPage = () => {
     };
 
     // Add this new function
-    const handleUpdateGroupDefaultTime = async () => {
-        try {
-            const timeInSeconds = parseInt(groupDefaultTimeInput);
-            if (isNaN(timeInSeconds) || timeInSeconds < 0) {
-                toast.error("Please enter a valid number of seconds");
-                return;
-            }
+    // const handleUpdateGroupDefaultTime = async () => {
+    //     try {
+    //         const timeInSeconds = parseInt(groupDefaultTimeInput);
+    //         if (isNaN(timeInSeconds) || timeInSeconds < 0) {
+    //             toast.error("Please enter a valid number of seconds");
+    //             return;
+    //         }
 
-            await updateGroupDefaultTime(selectedGroup, timeInSeconds);
-            setGroupDefaultTime(timeInSeconds);
+    //         await updateGroupDefaultTime(selectedGroup, timeInSeconds);
+    //         // setGroupDefaultTime(timeInSeconds);
 
-            // Refresh configurations
-            const updatedConfigs = await getIBConfigurationsByGroup(selectedGroup);
-            const safeConfigs = Array.isArray(updatedConfigs) ? updatedConfigs : [];
-            setIbConfigurations(safeConfigs);
+    //         // Refresh configurations
+    //         const updatedConfigs = await getIBConfigurationsByGroup(selectedGroup);
+    //         const safeConfigs = Array.isArray(updatedConfigs) ? updatedConfigs : [];
+    //         setIbConfigurations(safeConfigs);
 
-            toast.success("Default time updated successfully");
-        } catch (error: any) {
-            console.error('Error updating default time:', error);
-            toast.error("Failed to update default time");
-        }
-    };
+    //         toast.success("Default time updated successfully");
+    //     } catch (error: any) {
+    //         console.error('Error updating default time:', error);
+    //         toast.error("Failed to update default time");
+    //     }
+    // };
 
     // Handle add new configuration
     const handleAddConfig = () => {
@@ -253,7 +253,7 @@ const IBPartnersPage = () => {
             </div>
 
             {/* Add this section after the existing header section and before the IB Configuration Section */}
-            {selectedGroup && (
+            {/* {selectedGroup && (
                 <div className="rounded-md border bg-card shadow-sm">
                     <div className="p-4 bg-muted/50 border-b">
                         <h3 className="text-lg font-semibold">Group Default Time Configuration</h3>
@@ -283,10 +283,10 @@ const IBPartnersPage = () => {
                                     Update Default Time
                                 </Button>
                             </div>
-                        </div>
+                        </div> */}
 
-                        {/* Real-time preview */}
-                        <div className="mt-4 p-3 bg-muted/30 rounded-md">
+            {/* Real-time preview */}
+            {/* <div className="mt-4 p-3 bg-muted/30 rounded-md">
                             <div className="text-sm">
                                 <span className="font-medium text-muted-foreground">Current setting: </span>
                                 <span className="text-foreground">
@@ -304,7 +304,7 @@ const IBPartnersPage = () => {
                         </div>
                     </div>
                 </div>
-            )}
+            )} */}
 
             {/* IB Configuration Section */}
             <div className="rounded-md border bg-card shadow-sm">
@@ -325,7 +325,7 @@ const IBPartnersPage = () => {
                             <TableRow>
                                 <TableHead className="w-1/3 font-semibold">Level</TableHead>
                                 <TableHead className="w-1/3 font-semibold">Bonus/Lot</TableHead>
-                                <TableHead className="w-1/4 font-semibold">Default Time</TableHead>
+                                {/* <TableHead className="w-1/4 font-semibold">Default Time</TableHead> */}
                                 <TableHead className="w-1/3 text-right font-semibold">Action</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -347,7 +347,7 @@ const IBPartnersPage = () => {
                                     <TableRow key={config._id} className="hover:bg-muted/30">
                                         <TableCell className="font-medium py-4">Level {config.level}</TableCell>
                                         <TableCell className="py-4">${config.bonusPerLot.toFixed(2)}</TableCell>
-                                        <TableCell className="py-4">{formatTime(config.defaultTimeInSeconds || 0)}</TableCell>
+                                        {/* <TableCell className="py-4">{formatTime(config.defaultTimeInSeconds || 0)}</TableCell> */}
                                         <TableCell className="text-right py-4">
                                             <Button
                                                 variant="ghost"

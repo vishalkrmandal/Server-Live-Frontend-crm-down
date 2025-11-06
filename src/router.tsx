@@ -72,6 +72,10 @@ const routes: RouteObject[] = [
     path: '/',
     element: <TempSignUp />
   },
+  {
+    path: '*',
+    element: <TempSignUp />
+  },
   // {
   //   path: '/login',
   //   element: <ClientLogin />

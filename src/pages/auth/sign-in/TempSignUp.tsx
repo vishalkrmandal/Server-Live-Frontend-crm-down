@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { DatePicker } from "@/components/ui/date-picker";
 import { toast } from "sonner";
-import { ThemeToggle } from "@/components/theme-toggle";
+// import { ThemeToggle } from "@/components/theme-toggle";
 import LocationSelector from "@/components/ui/location-input";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -320,18 +320,19 @@ export default function TempSignUp({ validReferral }: SignUpProps) {
     // };
 
     return (
-        <div className="min-h-screen w-full bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 relative overflow-x-hidden">
+        // <div className="min-h-screen w-full bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 relative overflow-x-hidden">
+        <div>
             {/* Theme Toggle - Fixed position but with proper z-index */}
             <div className="fixed top-4 right-4 z-50">
-                <ThemeToggle />
+                {/* <ThemeToggle /> */}
             </div>
 
             {/* Background decoration - Hidden on mobile to improve performance */}
-            <div className="absolute inset-0 overflow-hidden hidden md:block">
+            {/* <div className="absolute inset-0 overflow-hidden hidden md:block">
                 <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob dark:bg-purple-600 dark:opacity-30"></div>
                 <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000 dark:bg-blue-600 dark:opacity-30"></div>
                 <div className="absolute top-40 left-1/2 transform -translate-x-1/2 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000 dark:bg-pink-600 dark:opacity-30"></div>
-            </div>
+            </div> */}
 
             {/* Main Content Container - Changed to use padding instead of flex centering */}
             <div className="relative z-10 w-full px-4 py-6 md:py-8 lg:py-12">

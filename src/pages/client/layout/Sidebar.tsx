@@ -110,6 +110,11 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
         { title: "IB Withdrawal", path: "/client/partner/ib-withdrawal", icon: CreditCard },
       ],
     },
+    {
+      title: "Recover IB Account",
+      icon: Users,
+      path: "/client/recover-ib-account",
+    },
     // {
     //   title: "Copy Trading",
     //   icon: Copy,

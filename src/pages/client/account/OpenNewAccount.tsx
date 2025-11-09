@@ -35,7 +35,7 @@ export default function OpenNewAccount() {
   const [formValues, setFormValues] = useState({
     leverage: "",
     accountType: "",
-    platform: "Auro Markets Ltd."
+    platform: "FXC Global"
   });
   const navigate = useNavigate();
 
@@ -137,7 +137,7 @@ export default function OpenNewAccount() {
     try {
       await axios.post(`${API_BASE_URL}/api/accounts/create`, {
         ...formValues,
-        platform: "Auro Markets Ltd."
+        platform: "FXC Global"
       }, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('clientToken')}`
@@ -456,7 +456,7 @@ export default function OpenNewAccount() {
                 Trading Platform
               </label>
               <div className="w-full rounded-md border border-input bg-muted px-4 py-3 text-sm text-muted-foreground">
-                Auro Markets Ltd.
+                FXC Global.
               </div>
             </div>
           </div>

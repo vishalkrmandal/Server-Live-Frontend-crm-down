@@ -53,6 +53,7 @@ interface IBPartner {
     totalEarned: number;
     totalBalance: number;
     totalEquity: number;
+    mt5Account?: string;
 }
 
 interface IBSummary {
@@ -84,6 +85,7 @@ const IBDashboard = () => {
     });
     const [partnersList, setPartnersList] = useState<IBPartner[]>([]);
     const [withdrawalHistory, setWithdrawalHistory] = useState<WithdrawalRequest[]>([]);
+    const [mt5AccountsMap, setMt5AccountsMap] = useState<Record<string, string>>({});
 
     useEffect(() => {
         // Trigger account balance update on initial load
@@ -110,6 +112,14 @@ const IBDashboard = () => {
             });
 
             console.log('Response:', response.data);
+
+            if (response.data.success && response.data.data) {
+                const accountMap: Record<string, string> = {};
+                response.data.data.forEach((account: any) => {
+                    accountMap[account.user] = account.mt5Account;
+                });
+                setMt5AccountsMap(accountMap);
+            }
 
         } catch (error) {
             if (error instanceof Error) {
@@ -257,7 +267,8 @@ const IBDashboard = () => {
                         <CardTitle className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Total Commission
                         </CardTitle>
-                        <Banknote className="h-4 w-4 text-green-600" />
+                        <Banknote className="h-4 w-4
+                        . text-green-600" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-green-600">${ibSummary.totalCommission.toFixed(2)}</div>
@@ -382,6 +393,12 @@ const IBDashboard = () => {
                                                         <div className="text-sm text-muted-foreground">
                                                             {partner.userId?.email || 'N/A'}
                                                         </div>
+                                                        {partner.userId && mt5AccountsMap[partner.userId._id] && (
+                                                            <Badge variant="outline" className="mt-1 font-mono text-xs">
+                                                                {mt5AccountsMap[partner.userId._id]}
+                                                            </Badge>
+                                                        )}
+
                                                     </TableCell>
                                                     <TableCell>
                                                         <Badge variant="outline" className="font-mono">

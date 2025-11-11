@@ -345,10 +345,10 @@ const WithdrawalsPage = () => {
             toast.error('Payment date is required')
             return
         }
-        if (!proofDocument) {
-            toast.error('Payment proof document is required')
-            return
-        }
+        // if (!proofDocument) {
+        //     toast.error('Payment proof document is required')
+        //     return
+        // }
 
         try {
             setProcessingWithdrawals(prev => new Set(prev).add(withdrawalId))
@@ -358,7 +358,7 @@ const WithdrawalsPage = () => {
                 remarks: approvalRemarks,
                 utrNumber,
                 paymentDate,
-                proofDocument
+                // proofDocument
             })
 
             setWithdrawals(prev =>
@@ -506,7 +506,7 @@ const WithdrawalsPage = () => {
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium">Wallet ID</p>
-                                        <p className="text-sm text-gray-600">{eWalletDetails.walletId}</p>
+                                        <p className="text-sm text-gray-600 break-all">{eWalletDetails.walletId}</p>
                                     </div>
 
                                 </div>
@@ -1410,7 +1410,7 @@ const WithdrawalsPage = () => {
                                 {/* File Upload */}
                                 <div>
                                     <label className="text-sm font-medium text-gray-900 dark:text-gray-100 block mb-1">
-                                        Payment Proof (Image/PDF) *
+                                        Payment Proof (Image/PDF) (optional)
                                     </label>
                                     {!proofDocument ? (
                                         <div>
@@ -1471,7 +1471,7 @@ const WithdrawalsPage = () => {
                                 </button>
                                 <button
                                     onClick={() => selectedWithdrawal && handleApprove(selectedWithdrawal._id)}
-                                    disabled={!utrNumber.trim() || !paymentDate || !proofDocument || isApproving}
+                                    disabled={!utrNumber.trim() || !paymentDate || isApproving}
                                     className="px-4 py-2 text-sm font-medium text-white bg-blue-600 dark:bg-blue-500 rounded-md hover:bg-blue-700 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                 >
                                     {isApproving ? 'Processing...' : 'Submit & Approve'}

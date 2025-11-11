@@ -202,7 +202,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
             <div className="flex items-center space-x-2 gap-0.5 text-gray-800 dark:text-white font-bold text-2xl ">
               <img
                 src="/logo-removebg.png"
-                alt="KiteForex Logo"
+                alt="Tradeviewex Logo"
                 className="h-8 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
               />
             </div>

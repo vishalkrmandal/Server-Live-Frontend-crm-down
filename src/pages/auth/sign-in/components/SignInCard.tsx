@@ -41,7 +41,7 @@ const ROLE_CONFIG = {
         icon: Shield,
         gradient: 'from-green-500 to-blue-600',
         textGradient: 'from-green-600 to-blue-600',
-        path: '/login/admin'
+        path: '/admingateway'
     },
     superadmin: {
         title: 'Super Admin',

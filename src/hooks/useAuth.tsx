@@ -321,7 +321,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
         if (!navigate) {
             const currentRole = activeRole || role;
             if (currentRole === 'admin') {
-                window.location.href = '/login/admin';
+                window.location.href = '/admingateway';
             } else if (currentRole === 'superadmin') {
                 window.location.href = '/login/superadmin';
             } else if (currentRole === 'agent') {
@@ -363,7 +363,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
         // Redirect to role-specific login page if navigate function is provided
         if (navigate) {
             if (currentRole === 'admin') {
-                navigate('/login/admin');
+                navigate('/admingateway');
             } else if (currentRole === 'superadmin') {
                 navigate('/login/superadmin');
             } else if (currentRole === 'agent') {

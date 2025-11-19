@@ -55,7 +55,7 @@ export const handleUnauthorized = () => {
         if (activeRole === 'superadmin') {
             window.location.href = '/login/superadmin';
         } else if (activeRole === 'admin') {
-            window.location.href = '/login/admin';
+            window.location.href = '/admingateway';
         } else if (activeRole === 'agent') {
             window.location.href = '/login/agent';
         } else {

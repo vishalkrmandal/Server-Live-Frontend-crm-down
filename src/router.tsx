@@ -77,7 +77,7 @@ const routes: RouteObject[] = [
 
   // Role-based login routes
   {
-    path: '/login/admin',
+    path: '/admingateway',
     element: <AdminLogin />
   },
   {

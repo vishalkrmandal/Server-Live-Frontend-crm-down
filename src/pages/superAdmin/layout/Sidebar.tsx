@@ -185,7 +185,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
       <div className="flex h-16 items-center justify-center border-gray-200 dark:border-gray-700 transition-all duration-500 ease-in-out flex-shrink-0">
         <div className={`transition-all duration-500 ease-in-out ${shouldShowExpanded ? 'opacity-100 scale-100' : 'opacity-100 scale-100'}`}>
           {shouldShowExpanded ? (
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out">Fxtradehubs</h2>
+            <h2 className="text-xl font-bold text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out">Fxtradehube</h2>
           ) : (
             <Settings className="h-8 w-8 text-gray-800 dark:text-white transition-all duration-500 ease-in-out" />
           )}

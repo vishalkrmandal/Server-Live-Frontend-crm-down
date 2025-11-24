@@ -71,6 +71,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
       submenu: [
         { title: "IB Partners", path: "/admin/partner/ib-partners" },
         { title: "IB Withdrawals", path: "/admin/partner/ib-withdrawals" },
+        { title: "IB Requests", path: "/admin/partner/ib-requests" }, // ADD THIS
       ],
     },
     // {

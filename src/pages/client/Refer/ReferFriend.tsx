@@ -1,13 +1,14 @@
-"use client"
+// Frontend\src\pages\client\Refer\ReferFriend.tsx
 
 
 import { useState, useRef, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import axios from 'axios'
-import { Copy, Facebook, Twitter } from "lucide-react"
+import { AlertCircle, Clock, Copy, Facebook, Twitter, XCircle } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
@@ -24,6 +25,7 @@ interface IBConfiguration {
     status: string;
     level: number;
     parentDetails?: ParentDetails;
+    rejectionReason?: string;
 }
 
 const ReferFriend = () => {
@@ -205,21 +207,60 @@ const ReferFriend = () => {
                             Give your friends 10% off, and earn $10 USD off when they buy. One sharing more happy people
                         </p>
 
-                        {!ibConfig || !ibConfig.referralCode ? (
+                        {!ibConfig || ibConfig.status === 'rejected' || ibConfig.status === 'inactive' ? (
                             <div className="flex flex-col items-center space-y-4 mb-6">
+                                {ibConfig && ibConfig.status === 'rejected' && (
+                                    <Alert className="border-red-200 bg-red-50 w-full">
+                                        <XCircle className="h-4 w-4 text-red-600" />
+                                        <AlertTitle>Previous Request Rejected</AlertTitle>
+                                        <AlertDescription>
+                                            {ibConfig.rejectionReason}
+                                        </AlertDescription>
+                                    </Alert>
+                                )}
+
+                                {ibConfig && ibConfig.status === 'inactive' && (
+                                    <Alert className="border-blue-200 bg-blue-50 w-full">
+                                        <AlertCircle className="h-4 w-4 text-blue-600" />
+                                        <AlertTitle>Activate Your IB Account</AlertTitle>
+                                        <AlertDescription>
+                                            Submit your IB request to get your referral code.
+                                        </AlertDescription>
+                                    </Alert>
+                                )}
+
                                 <p className="text-center text-muted-foreground">
-                                    Create your referral code to start sharing with friends
+                                    Submit a request to get your referral code and start sharing with friends
                                 </p>
                                 <Button
                                     onClick={handleCreateReferralCode}
                                     disabled={loading}
                                     className="bg-primary text-primary-foreground px-6 py-2 rounded-md hover:bg-primary/90 transition-colors"
                                 >
-                                    {loading ? 'Creating...' : 'Create Referral Code'}
+                                    {loading ? 'Submitting...' :
+                                        ibConfig && ibConfig.status === 'rejected' ? 'Resubmit Request' :
+                                            'Submit IB Request'}
                                 </Button>
+                            </div>
+                        ) : ibConfig.status === 'pending_approval' ? (
+                            <div className="flex flex-col items-center space-y-4 mb-6">
+                                <Alert className="border-yellow-200 bg-yellow-50 w-full">
+                                    <Clock className="h-4 w-4 text-yellow-600" />
+                                    <AlertTitle>Request Pending</AlertTitle>
+                                    <AlertDescription>
+                                        Your referral code request is awaiting admin approval.
+                                    </AlertDescription>
+                                </Alert>
+                                <div className="text-center py-4">
+                                    <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-2" />
+                                    <p className="text-muted-foreground">
+                                        You'll be able to share your referral link once your request is approved.
+                                    </p>
+                                </div>
                             </div>
                         ) : (
                             <>
+                                {/* Show referral link and sharing options only when active */}
                                 <div className="mb-6">
                                     <div className="flex">
                                         <input

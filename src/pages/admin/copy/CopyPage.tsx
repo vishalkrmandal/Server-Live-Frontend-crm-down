@@ -276,11 +276,6 @@ const CopyPage: React.FC = () => {
         }
     };
 
-    // Function to determine dropdown position
-    const getDropdownPosition = (index: number, totalItems: number) => {
-        const isNearBottom = index >= totalItems - 2; // Last 2 items
-        return isNearBottom ? 'bottom-full mb-1' : 'top-full mt-1';
-    };
 
     // Handle search with debounce
     useEffect(() => {
@@ -473,72 +468,46 @@ const CopyPage: React.FC = () => {
                                                     </div>
                                                 </td>
                                                 <td className="p-3">
-                                                    <div className="relative">
+                                                    <div className="flex items-center gap-2">
                                                         <button
-                                                            type="button"
+                                                            onClick={() => handleViewDetails(request._id)}
                                                             disabled={processingAction}
-                                                            className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 disabled:opacity-50"
-                                                            onClick={() => {
-                                                                const dropdown = document.getElementById(`dropdown-${request._id}`);
-                                                                dropdown?.classList.toggle('hidden');
-                                                            }}
+                                                            className="p-1.5 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded disabled:opacity-50"
+                                                            title="View Details"
                                                         >
                                                             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                                                <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM18 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                                                                <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
                                                             </svg>
                                                         </button>
-                                                        <div
-                                                            id={`dropdown-${request._id}`}
-                                                            className={`hidden absolute right-0 ${getDropdownPosition(copyRequests.indexOf(request), copyRequests.length)} w-40 bg-white dark:bg-gray-800 rounded-md shadow-lg z-[9999] border border-gray-200 dark:border-gray-700`}
-                                                        >
-                                                            <div className="py-1">
+                                                        {request.status === 'pending' && (
+                                                            <>
+                                                                <button
+                                                                    onClick={() => handleAccept(request._id)}
+                                                                    disabled={processingAction}
+                                                                    className="p-1.5 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded disabled:opacity-50"
+                                                                    title="Accept"
+                                                                >
+                                                                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                                                    </svg>
+                                                                </button>
                                                                 <button
                                                                     onClick={() => {
-                                                                        handleViewDetails(request._id);
-                                                                        document.getElementById(`dropdown-${request._id}`)?.classList.add('hidden');
+                                                                        setSelectedRequest(request);
+                                                                        setShowRejectModal(true);
+                                                                        setActionError('');
                                                                     }}
-                                                                    className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 w-full text-left"
+                                                                    disabled={processingAction}
+                                                                    className="p-1.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded disabled:opacity-50"
+                                                                    title="Reject"
                                                                 >
-                                                                    <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
-                                                                        <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
+                                                                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                                        <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
                                                                     </svg>
-                                                                    View Details
                                                                 </button>
-                                                                {request.status === 'pending' && (
-                                                                    <>
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                handleAccept(request._id);
-                                                                                document.getElementById(`dropdown-${request._id}`)?.classList.add('hidden');
-                                                                            }}
-                                                                            disabled={processingAction}
-                                                                            className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 w-full text-left disabled:opacity-50"
-                                                                        >
-                                                                            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                                                            </svg>
-                                                                            Accept
-                                                                        </button>
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                setSelectedRequest(request);
-                                                                                setShowRejectModal(true);
-                                                                                setActionError('');
-                                                                                document.getElementById(`dropdown-${request._id}`)?.classList.add('hidden');
-                                                                            }}
-                                                                            disabled={processingAction}
-                                                                            className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 w-full text-left disabled:opacity-50"
-                                                                        >
-                                                                            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                                                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-                                                                            </svg>
-                                                                            Reject
-                                                                        </button>
-                                                                    </>
-                                                                )}
-                                                            </div>
-                                                        </div>
+                                                            </>
+                                                        )}
                                                     </div>
                                                 </td>
                                             </tr>
@@ -594,74 +563,46 @@ const CopyPage: React.FC = () => {
                                             </div>
                                         </div>
 
-                                        <div className="flex justify-end mt-4">
-                                            <div className="relative">
-                                                <button
-                                                    type="button"
-                                                    disabled={processingAction}
-                                                    className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 disabled:opacity-50"
-                                                    onClick={() => {
-                                                        const dropdown = document.getElementById(`mobile-dropdown-${request._id}`);
-                                                        dropdown?.classList.toggle('hidden');
-                                                    }}
-                                                >
-                                                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                                        <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM18 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                                                    </svg>
-                                                </button>
-                                                <div
-                                                    id={`mobile-dropdown-${request._id}`}
-                                                    className={`hidden absolute right-0 ${getDropdownPosition(copyRequests.indexOf(request), copyRequests.length)} w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg z-[9999] border border-gray-200 dark:border-gray-700`}
-                                                >
-                                                    <div className="py-1">
-                                                        <button
-                                                            onClick={() => {
-                                                                handleViewDetails(request._id);
-                                                                document.getElementById(`mobile-dropdown-${request._id}`)?.classList.add('hidden');
-                                                            }}
-                                                            className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 w-full text-left"
-                                                        >
-                                                            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
-                                                                <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
-                                                            </svg>
-                                                            View Details
-                                                        </button>
-                                                        {request.status === 'pending' && (
-                                                            <>
-                                                                <button
-                                                                    onClick={() => {
-                                                                        handleAccept(request._id);
-                                                                        document.getElementById(`mobile-dropdown-${request._id}`)?.classList.add('hidden');
-                                                                    }}
-                                                                    disabled={processingAction}
-                                                                    className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 w-full text-left disabled:opacity-50"
-                                                                >
-                                                                    <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                                                    </svg>
-                                                                    Accept
-                                                                </button>
-                                                                <button
-                                                                    onClick={() => {
-                                                                        setSelectedRequest(request);
-                                                                        setShowRejectModal(true);
-                                                                        setActionError('');
-                                                                        document.getElementById(`mobile-dropdown-${request._id}`)?.classList.add('hidden');
-                                                                    }}
-                                                                    disabled={processingAction}
-                                                                    className="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 w-full text-left disabled:opacity-50"
-                                                                >
-                                                                    <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                                        <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-                                                                    </svg>
-                                                                    Reject
-                                                                </button>
-                                                            </>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+                                            <button
+                                                onClick={() => handleViewDetails(request._id)}
+                                                disabled={processingAction}
+                                                className="flex items-center px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded disabled:opacity-50"
+                                            >
+                                                <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                                                    <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
+                                                </svg>
+                                                View
+                                            </button>
+                                            {request.status === 'pending' && (
+                                                <>
+                                                    <button
+                                                        onClick={() => handleAccept(request._id)}
+                                                        disabled={processingAction}
+                                                        className="flex items-center px-3 py-1.5 text-sm text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded disabled:opacity-50"
+                                                    >
+                                                        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                                        </svg>
+                                                        Accept
+                                                    </button>
+                                                    <button
+                                                        onClick={() => {
+                                                            setSelectedRequest(request);
+                                                            setShowRejectModal(true);
+                                                            setActionError('');
+                                                        }}
+                                                        disabled={processingAction}
+                                                        className="flex items-center px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded disabled:opacity-50"
+                                                    >
+                                                        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                                                        </svg>
+                                                        Reject
+                                                    </button>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
                                 ))}

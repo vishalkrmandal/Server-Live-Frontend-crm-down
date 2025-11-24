@@ -63,6 +63,7 @@ import AdminRegistration from './pages/superAdmin/AdminRegistration';
 import SuperadminConfigurationPage from './pages/superAdmin/configure/ConfigurePage';
 import AgentLayout from './pages/agent/layout/Layout';
 import CopyPage from './pages/admin/copy/CopyPage';
+import IBRequestsPage from './pages/admin/Ibpartner/IBRequestsPage';
 
 const routes: RouteObject[] = [
   // Root and default client login routes
@@ -325,6 +326,10 @@ const routes: RouteObject[] = [
               {
                 path: 'ib-withdrawals',
                 element: <IBWithdrawalManagement />
+              },
+              {
+                path: 'ib-requests',  // ADD THIS
+                element: <IBRequestsPage />
               }
             ]
           },

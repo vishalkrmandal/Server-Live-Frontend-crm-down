@@ -35,7 +35,7 @@ export default function OpenNewAccount() {
   const [formValues, setFormValues] = useState({
     leverage: "",
     accountType: "",
-    platform: "Aone"
+    platform: "FXCM LIMITED SERVER"
   });
   const navigate = useNavigate();
 
@@ -112,7 +112,7 @@ export default function OpenNewAccount() {
     setFormValues({
       leverage: "",
       accountType: "",
-      platform: "Aone"
+      platform: "FXCM LIMITED SERVER"
     });
     setSelectedGroup(null);
   }, []);
@@ -137,7 +137,7 @@ export default function OpenNewAccount() {
     try {
       await axios.post(`${API_BASE_URL}/api/accounts/create`, {
         ...formValues,
-        platform: "Aone"
+        platform: "FXCM LIMITED SERVER"
       }, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('clientToken')}`
@@ -456,7 +456,7 @@ export default function OpenNewAccount() {
                 Trading Platform
               </label>
               <div className="w-full rounded-md border border-input bg-muted px-4 py-3 text-sm text-muted-foreground">
-                Aone
+                FXCM LIMITED SERVER
               </div>
             </div>
           </div>

@@ -33,6 +33,8 @@ interface EWalletDetails {
   type: string;
 }
 
+
+
 interface WithdrawalHistory {
   _id: string;
   createdAt: string;
@@ -44,7 +46,7 @@ interface WithdrawalHistory {
 
 interface PaymentMethod {
   paymentMethod: string;
-  paymentDetails: BankDetails | EWalletDetails;
+  paymentDetails: BankDetails | EWalletDetails | {};
 }
 
 export default function Withdrawal() {
@@ -79,6 +81,8 @@ export default function Withdrawal() {
     walletId: "",
     type: ""
   });
+
+  const [, setCashDetails] = useState({});
 
   // Get token from localStorage
   const getToken = () => localStorage.getItem("clientToken");
@@ -193,26 +197,29 @@ export default function Withdrawal() {
     setMethod(methodType);
 
     if (profilePaymentMethods) {
-      // Handle profile-based payment methods
       if (methodType === "bank") {
         const bankMethod = profilePaymentMethods.find((method: any) => method.type === 'bank');
         if (bankMethod) {
           setBankDetails(bankMethod.details);
         }
       } else if (methodType === "ewallet") {
-        // Don't pre-fill anything for ewallet, let user select wallet type first
+        // Don't pre-fill anything for ewallet
+      } else if (methodType === "cash") {
+        const cashMethod = profilePaymentMethods.find((method: any) => method.type === 'cash');
+        if (cashMethod) {
+          setCashDetails(cashMethod.details);
+        }
       }
     } else if (lastPaymentMethod && lastPaymentMethod.paymentMethod === methodType) {
-      // Handle withdrawal history based payment methods (existing logic)
       if (methodType === "bank" && "bankName" in lastPaymentMethod.paymentDetails) {
         setBankDetails(lastPaymentMethod.paymentDetails as BankDetails);
-      } else if ((methodType === "ewallet") &&
-        "walletId" in lastPaymentMethod.paymentDetails) {
+      } else if (methodType === "ewallet" && "walletId" in lastPaymentMethod.paymentDetails) {
         setEWalletDetails({
           ...lastPaymentMethod.paymentDetails as EWalletDetails,
           type: lastPaymentMethod.paymentDetails.type
         });
         setEWalletType(lastPaymentMethod.paymentDetails.type);
+      } else if (methodType === "cash") {
       }
     }
   };
@@ -272,7 +279,6 @@ export default function Withdrawal() {
   };
 
   const handleNextToConfirmation = () => {
-    // Validate fields before proceeding
     if (method === "bank") {
       if (!bankDetails.bankName || !bankDetails.accountHolderName || !bankDetails.accountNumber || !bankDetails.ifscCode) {
         toast.error("Please fill all bank details");
@@ -287,6 +293,7 @@ export default function Withdrawal() {
         toast.error("Please enter wallet ID");
         return;
       }
+    } else if (method === "cash") {
     }
 
     setStep(3);
@@ -327,7 +334,8 @@ export default function Withdrawal() {
         amount: amount,
         paymentMethod: method === "ewallet" ? eWalletType : method,
         bankDetails: method === "bank" ? bankDetails : undefined,
-        eWalletDetails: method === "ewallet" ? eWalletDetails : undefined
+        eWalletDetails: method === "ewallet" ? eWalletDetails : undefined,
+        cashDetails: method === "cash" ? {} : undefined
       };
 
       console.log("Submitting withdrawal request:", withdrawalData);
@@ -498,6 +506,16 @@ export default function Withdrawal() {
                     </div>
                     <h3 className="mt-2 font-medium">E-Wallet</h3>
                   </div>
+
+                  <div
+                    className={`flex cursor-pointer flex-col items-center rounded-lg border p-3 hover:border-primary ${method === 'cash' ? 'border-primary bg-primary/10' : ''}`}
+                    onClick={() => selectPaymentMethod("cash")}
+                  >
+                    <div className="rounded-full bg-primary/10 p-2 text-primary">
+                      <Wallet className="h-6 w-6" />
+                    </div>
+                    <h3 className="mt-2 font-medium">Cash Pickup</h3>
+                  </div>
                 </div>
 
                 <AnimatePresence>
@@ -613,6 +631,20 @@ export default function Withdrawal() {
                           />
                         </div>
                       )}
+                    </motion.div>
+                  )}
+
+                  {method === "cash" && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="text-sm text-muted-foreground">
+                        Cash pickup method selected. No additional details required.
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -749,6 +781,21 @@ export default function Withdrawal() {
                             readOnly={profilePaymentMethods && selectedWallet ? true : false}
                             required
                           />
+                        </div>
+                      </motion.div>
+                    )}
+
+
+                    {method === "cash" && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="p-3 bg-muted rounded">
+                          <p className="text-sm">Cash Pickup Selected</p>
                         </div>
                       </motion.div>
                     )}

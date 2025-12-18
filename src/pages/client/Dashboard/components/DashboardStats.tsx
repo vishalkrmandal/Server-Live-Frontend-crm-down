@@ -67,7 +67,7 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({ data }) => {
         },
         {
             id: 'accounts',
-            title: 'MT5 Accounts',
+            title: 'MT4 Accounts',
             value: data.totalMt5Accounts.toString(),
             icon: CreditCard,
             color: 'purple',

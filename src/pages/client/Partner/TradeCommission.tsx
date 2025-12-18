@@ -770,7 +770,7 @@ const TradeCommission = () => {
                                                                                     <Table>
                                                                                         <TableHeader>
                                                                                             <TableRow className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30">
-                                                                                                <TableHead className="text-xs">MT5 Account</TableHead>
+                                                                                                <TableHead className="text-xs">MT4 Account</TableHead>
                                                                                                 <TableHead className="text-xs">Symbol</TableHead>
                                                                                                 <TableHead className="text-xs">Volume</TableHead>
                                                                                                 <TableHead className="text-xs">Open Price</TableHead>
@@ -922,7 +922,7 @@ const TradeCommission = () => {
                                             <Table>
                                                 <TableHeader className="sticky top-0 z-10">
                                                     <TableRow className="bg-gradient-to-r from-slate-50 to-gray-50 dark:from-slate-800 dark:to-gray-800">
-                                                        <TableHead className="text-xs font-semibold">MT5 Account</TableHead>
+                                                        <TableHead className="text-xs font-semibold">MT4 Account</TableHead>
                                                         <TableHead className="text-xs font-semibold">Symbol</TableHead>
                                                         <TableHead className="text-xs font-semibold">Volume</TableHead>
                                                         <TableHead className="text-xs font-semibold">Open Price</TableHead>

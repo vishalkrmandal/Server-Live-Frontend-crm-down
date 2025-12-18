@@ -466,7 +466,7 @@ const WithdrawalsPage = () => {
                                 <p className="text-sm text-gray-600">{withdrawal.user.email}</p>
                             </div>
                             <div>
-                                <p className="text-sm font-medium">Mt5Account</p>
+                                <p className="text-sm font-medium">MT4Account</p>
                                 <p className="text-sm text-gray-600">{withdrawal.account.mt5Account}</p>
                             </div>
                             {/* <div>

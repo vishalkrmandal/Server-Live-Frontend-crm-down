@@ -285,10 +285,10 @@ export default function Deposit() {
       return false;
     }
 
-    if (!proofFile) {
-      toast.error("Please upload proof of payment");
-      return false;
-    }
+    // if (!proofFile) {
+    //   toast.error("Please upload proof of payment");
+    //   return false;
+    // }
 
     if (!selectedMethod || !selectedPaymentType) {
       toast.error("Please select a payment method");
@@ -820,7 +820,7 @@ export default function Deposit() {
 
               <div>
                 <Label htmlFor="proof-file-input">
-                  Upload Proof of Payment (PDF, JPG, JPEG, PNG)
+                  Upload Proof of Payment (Optional - PDF, JPG, JPEG, PNG)
                 </Label>
                 <div className="flex items-center space-x-2 mt-2">
                   <Input
@@ -870,8 +870,8 @@ export default function Deposit() {
                   !selectedAccount ||
                   !amount ||
                   !transactionId ||
-                  !selectedMethod ||
-                  !proofFile
+                  !selectedMethod
+                  // !proofFile
                 }
               >
                 {isSubmitting ? "Processing..." : "Submit Deposit Request"}

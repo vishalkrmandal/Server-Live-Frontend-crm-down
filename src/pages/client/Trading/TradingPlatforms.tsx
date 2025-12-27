@@ -36,7 +36,7 @@ export default function TradingPlatforms() {
 
                                     {/* Download as */}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                                        <a href="#" className="group">
+                                        <a href="https://play.google.com/store/apps/dev?id=6482947269324760172" target="_blank" rel="noopener noreferrer" className="group">
                                             <div className={`${theme === 'dark'
                                                 ? 'bg-white/10 hover:bg-white/20 border-white/20'
                                                 : 'bg-gray-100 hover:bg-gray-200 border-gray-200'} 
@@ -53,7 +53,7 @@ export default function TradingPlatforms() {
                                             </div>
                                         </a>
 
-                                        <a href="#" className="group">
+                                        <a href="https://apps.apple.com/in/app/metatrader-5/id413251709" target="_blank" rel="noopener noreferrer" className="group">
                                             <div className={`${theme === 'dark'
                                                 ? 'bg-white/10 hover:bg-white/20 border-white/20'
                                                 : 'bg-gray-100 hover:bg-gray-200 border-gray-200'} 

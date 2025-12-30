@@ -12,6 +12,7 @@ import {
   // HeadphonesIcon,
   Home,
   Settings,
+  Shield,
   HandshakeIcon,
   // CopyPlus,
   // UsersRound,
@@ -58,6 +59,14 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
         { title: "Deposits", path: "/admin/features/deposits" },
         { title: "Withdrawals", path: "/admin/features/withdrawals" },
         { title: "Transactions", path: "/admin/features/transactions" },
+      ],
+    },
+    {
+      title: "Sub-Admin",
+      icon: Shield,
+      submenu: [
+        { title: "Manage Sub-Admins", path: "/admin/subadmin/management" },
+        { title: "Sub-Admin Requests", path: "/admin/subadmin/requests" },
       ],
     },
     {

@@ -19,12 +19,14 @@ const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
   const clientToken = localStorage.getItem('clientToken');
   const superadminToken = localStorage.getItem('superadminToken');
   const agentToken = localStorage.getItem('agentToken');
+  const subadminToken = localStorage.getItem('subadminToken');
 
   // Determine expected role based on current path
   const getExpectedRoleFromPath = (pathname: string): string | null => {
     if (pathname.startsWith('/client')) return 'client';
     if (pathname.startsWith('/admin')) return 'admin';
     if (pathname.startsWith('/agent')) return 'agent';
+    if (pathname.startsWith('/subadmin')) return 'subadmin';
     if (pathname.startsWith('/superadmin')) return 'superadmin';
     return null;
   };
@@ -69,6 +71,8 @@ const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
         targetRole = 'superadmin';
       } else if (allowedRoles.includes('admin') && adminToken) {
         targetRole = 'admin';
+      } else if (allowedRoles.includes('subadmin') && subadminToken) {
+        targetRole = 'subadmin';
       } else if (allowedRoles.includes('agent') && agentToken) {
         targetRole = 'agent';
       } else if (allowedRoles.includes('client') && clientToken) {
@@ -163,6 +167,8 @@ const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
         return <Navigate to="/superadmin/configure" replace />;
       } else if (hasValidTokenForRole('admin') && userRole === 'admin') {
         return <Navigate to="/admin/dashboard" replace />;
+      } else if (hasValidTokenForRole('subadmin') && userRole === 'subadmin') {
+        return <Navigate to="/subadmin/dashboard" replace />;
       } else if (hasValidTokenForRole('agent') && userRole === 'agent') {
         return <Navigate to="/agent/dashboard" replace />;
       } else if (hasValidTokenForRole('client') && userRole === 'client') {
@@ -175,6 +181,8 @@ const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
       return <Navigate to="/superadmin/configure" replace />;
     } else if (userRole === 'admin' && hasValidTokenForRole('admin')) {
       return <Navigate to="/admin/dashboard" replace />;
+    } else if (userRole === 'subadmin' && hasValidTokenForRole('subadmin')) { // ADD THIS
+      return <Navigate to="/subadmin/dashboard" replace />;
     } else if (userRole === 'agent' && hasValidTokenForRole('agent')) {
       return <Navigate to="/agent/dashboard" replace />;
     } else if (userRole === 'client' && hasValidTokenForRole('client')) {

@@ -65,6 +65,22 @@ import AgentLayout from './pages/agent/layout/Layout';
 import CopyPage from './pages/admin/copy/CopyPage';
 import IBRequestsPage from './pages/admin/Ibpartner/IBRequestsPage';
 
+
+import SubAdminLogin from './pages/auth/sign-in/SubAdminLogin';
+import SubAdminLayout from './pages/subAdmin/layout/Layout';
+import SubAdminDashboard from './pages/subAdmin/dashboard/SubAdminDashboard';
+import SubAdminReferral from './pages/subAdmin/referral/SubAdminReferral';
+import SubAdminClientsPage from './pages/subAdmin/features/ClientsPage';
+import SubAdminDepositsPage from './pages/subAdmin/features/DepositsPage';
+import SubAdminWithdrawalsPage from './pages/subAdmin/features/WithdrawalsPage';
+import SubAdminTransactionsPage from './pages/subAdmin/features/TransactionsPage';
+import SubAdminManagement from './pages/admin/subadmin/SubAdminManagement';
+import SubAdminRequests from './pages/admin/subadmin/SubAdminRequests';
+import SubAdminIBWithdrawalsPage from './pages/subAdmin/Ibpartner/IBWithdrawalManagement';
+import SubAdminIBRequestsPage from './pages/subAdmin/Ibpartner/IBRequestsPage';
+import NotFound from './pages/NotFound';
+import CreateSubAdmin from './pages/admin/subadmin/Createsubadmin';
+
 const routes: RouteObject[] = [
   // Root and default client login routes
   {
@@ -88,6 +104,10 @@ const routes: RouteObject[] = [
   {
     path: '/login/agent',
     element: <AgentLogin />
+  },
+  {
+    path: '/login/subadmin',
+    element: <SubAdminLogin />
   },
 
   // Auth routes
@@ -317,6 +337,23 @@ const routes: RouteObject[] = [
             ]
           },
           {
+            path: 'subadmin',
+            children: [
+              {
+                path: 'management',
+                element: <SubAdminManagement />
+              },
+              {
+                path: 'create',
+                element: <CreateSubAdmin />
+              },
+              {
+                path: 'requests',
+                element: <SubAdminRequests />
+              }
+            ]
+          },
+          {
             path: 'partner',
             children: [
               {
@@ -435,6 +472,65 @@ const routes: RouteObject[] = [
     ]
   },
 
+  // Sub-Admin routes (protected)
+  {
+    element: <ProtectedRoute allowedRoles={['subadmin', 'admin', 'superadmin']} />,
+    children: [
+      {
+        path: '/subadmin',
+        element: <SubAdminLayout />,
+        children: [
+          {
+            index: true,
+            element: <Navigate to="/subadmin/dashboard" replace />
+          },
+          {
+            path: 'dashboard',
+            element: <SubAdminDashboard />
+          },
+          {
+            path: 'referral',
+            element: <SubAdminReferral />
+          },
+          {
+            path: 'features',
+            children: [
+              {
+                path: 'clients',
+                element: <SubAdminClientsPage />
+              },
+              {
+                path: 'deposits',
+                element: <SubAdminDepositsPage />
+              },
+              {
+                path: 'withdrawals',
+                element: <SubAdminWithdrawalsPage />
+              },
+              {
+                path: 'transactions',
+                element: <SubAdminTransactionsPage />
+              }
+            ]
+          },
+          {
+            path: 'partner',
+            children: [
+              {
+                path: 'ib-withdrawals',
+                element: <SubAdminIBWithdrawalsPage />
+              },
+              {
+                path: 'ib-requests',
+                element: <SubAdminIBRequestsPage />
+              },
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
 
   // superadmin routes (protected)
   {
@@ -463,8 +559,14 @@ const routes: RouteObject[] = [
         ]
       }
     ]
-  }
+  },
 
+  // 404 Not Found Route
+
+  {
+    path: "*",
+    element: <NotFound />
+  }
 
 ];
 

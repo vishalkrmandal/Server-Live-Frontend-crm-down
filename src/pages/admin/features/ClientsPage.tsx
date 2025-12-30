@@ -265,6 +265,8 @@ const ClientsPage = () => {
 
     const handleViewDetails = async (client: Client) => {
         setSelectedClient(client)
+        console.log("Selected client for details:", client)
+        console.log(`Fetching details for client ID2: ${client.id}`);
         try {
             const response = await clientService.getClientDetails(client.id)
             setSelectedClient(response.data)

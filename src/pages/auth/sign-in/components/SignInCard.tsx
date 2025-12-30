@@ -43,6 +43,14 @@ const ROLE_CONFIG = {
         textGradient: 'from-green-600 to-blue-600',
         path: '/admingateway'
     },
+    subadmin: {
+        title: 'Subadmin Portal',
+        description: 'Manage your referred clients',
+        icon: UserCheck,
+        gradient: 'from-indigo-500 to-purple-600',
+        textGradient: 'from-indigo-600 to-purple-600',
+        path: '/login/subadmin'
+    },
     superadmin: {
         title: 'Super Admin',
         description: 'Full system administration',
@@ -66,11 +74,12 @@ const ROLE_VISIBILITY = {
     client: ['client'],
     agent: ['agent'],
     admin: ['client', 'admin'],
+    subadmin: ['client', 'subadmin'],
     superadmin: ['client', 'agent', 'admin', 'superadmin']
 };
 
 interface SignInCardProps {
-    loginType?: 'client' | 'admin' | 'superadmin' | 'agent';
+    loginType?: 'client' | 'admin' | 'superadmin' | 'agent' | 'subadmin';
 }
 
 export default function SignInCard({ loginType = 'client' }: SignInCardProps) {
@@ -117,13 +126,15 @@ export default function SignInCard({ loginType = 'client' }: SignInCardProps) {
 
     // Handle existing session actions
     const handleUseExistingSession = () => {
-        const defaultPaths = {
+        type Role = NonNullable<SignInCardProps['loginType']>;
+        const defaultPaths: Record<Role, string> = {
             client: '/client/dashboard',
             admin: '/admin/dashboard',
             agent: '/agent/dashboard',
+            subadmin: '/subadmin/dashboard',
             superadmin: '/superadmin/configure'
         };
-        navigate(defaultPaths[loginType]);
+        navigate(defaultPaths[loginType as Role]);
     };
 
     const handleLoginAsNewUser = () => {
@@ -145,6 +156,8 @@ export default function SignInCard({ loginType = 'client' }: SignInCardProps) {
         setIsSubmitting(true);
 
         try {
+            console.log('🔵 [LOGIN] Starting login for:', loginType);
+
             const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: 'POST',
                 headers: {
@@ -158,9 +171,12 @@ export default function SignInCard({ loginType = 'client' }: SignInCardProps) {
             });
 
             const data = await response.json();
+            console.log('🔵 [LOGIN] Response:', data);
 
             if (data.success) {
                 const userRole = data.user.role;
+                console.log('🔵 [LOGIN] User role:', userRole);
+                console.log('🔵 [LOGIN] Expected role:', loginType);
 
                 // Validate if user role matches the login interface
                 if (userRole !== loginType) {
@@ -178,29 +194,38 @@ export default function SignInCard({ loginType = 'client' }: SignInCardProps) {
                 // Store token and user info in localStorage based on role
                 localStorage.setItem(`${userRole}Token`, data.token);
                 localStorage.setItem(`${userRole}User`, JSON.stringify(data.user));
+                console.log('🔵 [LOGIN] Stored token and user for:', userRole);
 
                 if (data.user.isEmailVerified === true) {
                     toast.success('Login successful! Redirecting...', { duration: 2000 });
 
                     setTimeout(() => {
+                        let redirectPath = '';
+
                         if (userRole === 'superadmin') {
-                            window.location.href = '/superadmin/configure';
+                            redirectPath = '/superadmin/configure';
                         } else if (userRole === 'agent') {
-                            window.location.href = '/agent/dashboard';
+                            redirectPath = '/agent/dashboard';
+                        } else if (userRole === 'subadmin') {
+                            redirectPath = '/subadmin/dashboard';
                         } else if (userRole === 'admin') {
-                            window.location.href = '/admin/dashboard';
+                            redirectPath = '/admin/dashboard';
                         } else {
-                            window.location.href = '/client/dashboard';
+                            redirectPath = '/client/dashboard';
                         }
+
+                        console.log('🔵 [LOGIN] Redirecting to:', redirectPath);
+                        window.location.href = redirectPath;
                     }, 1000);
                 } else {
                     toast.error('Please verify your email address first');
                 }
             } else {
+                console.error('❌ [LOGIN] Failed:', data.message);
                 toast.error(data.message || 'Login failed');
             }
         } catch (error) {
-            console.error('Login error:', error);
+            console.error('❌ [LOGIN] Error:', error);
             toast.error('An error occurred during login');
         } finally {
             setIsSubmitting(false);

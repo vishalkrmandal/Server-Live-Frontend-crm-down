@@ -46,6 +46,13 @@ const ROLE_CONFIG = {
         color: 'bg-orange-500',
         hoverColor: 'hover:bg-orange-600',
         path: '/agent/dashboard'
+    },
+    subadmin: {
+        name: 'Sub Admin',
+        icon: Shield,
+        color: 'bg-indigo-500',
+        hoverColor: 'hover:bg-indigo-600',
+        path: '/subadmin/dashboard'
     }
 };
 

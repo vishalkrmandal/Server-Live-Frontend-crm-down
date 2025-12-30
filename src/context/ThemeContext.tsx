@@ -2,7 +2,7 @@ import type React from "react"
 import { createContext, useContext, useEffect, useState } from "react"
 
 type Theme = "light" | "dark"
-type UserRole = "client" | "agent" | "admin" | "superadmin"
+type UserRole = "client" | "agent" | "admin" | "superadmin" | "subadmin" // ADD subadmin
 
 interface User {
   id: string
@@ -31,10 +31,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const clientUser = localStorage.getItem("clientUser")
       const agentUser = localStorage.getItem("agentUser")
       const superadminUser = localStorage.getItem("superadminUser")
+      const subadminUser = localStorage.getItem("subadminUser") // ADD THIS
 
       // Return the first available user (priority order)
       if (superadminUser) return JSON.parse(superadminUser)
       if (adminUser) return JSON.parse(adminUser)
+      if (subadminUser) return JSON.parse(subadminUser) // ADD THIS
       if (agentUser) return JSON.parse(agentUser)
       if (clientUser) return JSON.parse(clientUser)
 
@@ -50,7 +52,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const initialRole = initialUser?.role || null
 
   const [userRole, setUserRole] = useState<UserRole | null>(initialRole)
-  const [canToggleTheme, setCanToggleTheme] = useState(initialRole === "admin" || initialRole === "superadmin")
+  const [canToggleTheme, setCanToggleTheme] = useState(
+    initialRole === "admin" ||
+    initialRole === "superadmin" ||
+    initialRole === "subadmin" // ADD THIS
+  )
 
   // Initialize theme based on user role
   const [theme, setTheme] = useState<Theme>(() => {
@@ -59,8 +65,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       return "light"
     }
 
-    // For admin and superadmin users, check saved preference or system preference
-    if (initialRole === "admin" || initialRole === "superadmin") {
+    // For admin, superadmin, and subadmin users, check saved preference or system preference
+    if (initialRole === "admin" || initialRole === "superadmin" || initialRole === "subadmin") { // ADD subadmin
       const savedTheme = localStorage.getItem("theme") as Theme | null
       if (savedTheme && (savedTheme === "light" || savedTheme === "dark")) {
         return savedTheme
@@ -81,9 +87,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     console.log("User role detected:", role) // Debug log
 
     setUserRole(role)
-    setCanToggleTheme(role === "admin" || role === "superadmin")
+    setCanToggleTheme(
+      role === "admin" ||
+      role === "superadmin" ||
+      role === "subadmin" // ADD THIS
+    )
 
-    // Force light theme for client and agent, but don't override admin/superadmin theme
+    // Force light theme for client and agent, but don't override admin/superadmin/subadmin theme
     if (role === "client" || role === "agent") {
       setTheme("light")
     }
@@ -92,14 +102,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Listen for changes in localStorage (in case user data changes)
   useEffect(() => {
     const handleStorageChange = (e: StorageEvent) => {
-      if (["adminUser", "clientUser", "agentUser", "superadminUser"].includes(e.key || "")) {
+      if (["adminUser", "clientUser", "agentUser", "superadminUser", "subadminUser"].includes(e.key || "")) { // ADD subadminUser
         const user = getUserFromStorage()
         const role = user?.role || null
 
         console.log("Storage change detected, new role:", role) // Debug log
 
         setUserRole(role)
-        setCanToggleTheme(role === "admin" || role === "superadmin")
+        setCanToggleTheme(
+          role === "admin" ||
+          role === "superadmin" ||
+          role === "subadmin" // ADD THIS
+        )
 
         // Force light theme for client and agent
         if (role === "client" || role === "agent") {
@@ -119,8 +133,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.classList.remove("light", "dark")
     root.classList.add(theme)
 
-    // Only save theme preference for admin and superadmin users
-    if (userRole === "admin" || userRole === "superadmin") {
+    // Only save theme preference for admin, superadmin, and subadmin users
+    if (userRole === "admin" || userRole === "superadmin" || userRole === "subadmin") { // ADD subadmin
       localStorage.setItem("theme", theme)
     }
   }, [theme, userRole])
@@ -128,11 +142,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggleTheme = () => {
     console.log("Toggle theme called, canToggleTheme:", canToggleTheme, "userRole:", userRole) // Debug log
 
-    // Only allow theme toggle for admin and superadmin users
-    if ((userRole === "admin" || userRole === "superadmin") && canToggleTheme) {
+    // Only allow theme toggle for admin, superadmin, and subadmin users
+    if ((userRole === "admin" || userRole === "superadmin" || userRole === "subadmin") && canToggleTheme) { // ADD subadmin
       setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"))
     } else {
-      console.warn("Theme toggle is only available for admin and superadmin users. Current role:", userRole)
+      console.warn("Theme toggle is only available for admin, superadmin, and subadmin users. Current role:", userRole)
     }
   }
 

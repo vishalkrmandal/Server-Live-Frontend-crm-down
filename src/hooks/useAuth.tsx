@@ -1,4 +1,4 @@
-// Frontend/src/hooks/useAuth.tsx - Enhanced for multiple concurrent sessions
+// Frontend/src/hooks/useAuth.tsx - Enhanced for multiple concurrent sessions including subadmin
 
 import { useState, useEffect, createContext, useContext } from 'react';
 import { NavigateFunction } from 'react-router-dom';
@@ -12,7 +12,7 @@ interface User {
     firstname: string;
     lastname: string;
     email: string;
-    role: 'superadmin' | 'admin' | 'agent' | 'client';
+    role: 'superadmin' | 'admin' | 'agent' | 'client' | 'subadmin'; // ADD subadmin
     isEmailVerified: boolean;
 }
 
@@ -22,17 +22,18 @@ interface AuthContextType {
     agentUser: User | null;
     clientUser: User | null;
     superadminUser: User | null;
+    subadminUser: User | null; // ADD THIS
     isAuthenticated: boolean;
     isLoading: boolean;
     isImpersonated: boolean;
-    activeRole: 'client' | 'admin' | 'agent' | 'superadmin' | null;
+    activeRole: 'client' | 'admin' | 'agent' | 'superadmin' | 'subadmin' | null; // ADD subadmin
     impersonationInfo: any;
     login: (email: string, password: string, navigate: NavigateFunction) => Promise<void>;
     logout: (role?: string, navigate?: NavigateFunction) => void;
     switchRole: (role: string, navigate?: NavigateFunction) => void;
     endImpersonation: (navigate?: NavigateFunction) => void;
     hasMultipleRoles: () => boolean;
-    getToken: (userType: 'client' | 'admin' | 'agent' | 'superadmin') => string | null;
+    getToken: (userType: 'client' | 'admin' | 'agent' | 'superadmin' | 'subadmin') => string | null; // ADD subadmin
     // Additional methods for concurrent session management
     getRoleFromPath: (pathname: string) => string | null;
     hasValidSession: (role: string) => boolean;
@@ -47,7 +48,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
     const [agentUser, setAgentUser] = useState<User | null>(null);
     const [clientUser, setClientUser] = useState<User | null>(null);
     const [superadminUser, setSuperadminUser] = useState<User | null>(null);
-    const [activeRole, setActiveRole] = useState<'client' | 'admin' | 'agent' | 'superadmin' | null>(null);
+    const [subadminUser, setSubadminUser] = useState<User | null>(null); // ADD THIS
+    const [activeRole, setActiveRole] = useState<'client' | 'admin' | 'agent' | 'superadmin' | 'subadmin' | null>(null); // ADD subadmin
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [isImpersonated, setIsImpersonated] = useState(false);
@@ -58,6 +60,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
         if (pathname.startsWith('/client')) return 'client';
         if (pathname.startsWith('/admin')) return 'admin';
         if (pathname.startsWith('/agent')) return 'agent';
+        if (pathname.startsWith('/subadmin')) return 'subadmin'; // ADD THIS
         if (pathname.startsWith('/superadmin')) return 'superadmin';
         return null;
     };
@@ -72,7 +75,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
     // Get all active sessions
     const getAllActiveSessions = (): string[] => {
         const sessions: string[] = [];
-        ['client', 'admin', 'agent', 'superadmin'].forEach(role => {
+        ['client', 'admin', 'agent', 'superadmin', 'subadmin'].forEach(role => { // ADD subadmin
             if (hasValidSession(role)) {
                 sessions.push(role);
             }
@@ -81,11 +84,13 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
     };
 
     // Get token based on user type
-    const getToken = (userType: 'client' | 'admin' | 'agent' | 'superadmin'): string | null => {
+    const getToken = (userType: 'client' | 'admin' | 'agent' | 'superadmin' | 'subadmin'): string | null => { // ADD subadmin
         if (userType === 'superadmin') {
             return localStorage.getItem('superadminToken');
         } else if (userType === 'admin') {
             return localStorage.getItem('adminToken') || localStorage.getItem('superadminToken');
+        } else if (userType === 'subadmin') { // ADD THIS
+            return localStorage.getItem('subadminToken');
         } else if (userType === 'agent') {
             return localStorage.getItem('agentToken') || localStorage.getItem('adminToken') || localStorage.getItem('superadminToken');
         } else {
@@ -104,17 +109,20 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                 const clientToken = localStorage.getItem('clientToken');
                 const superadminToken = localStorage.getItem('superadminToken');
                 const agentToken = localStorage.getItem('agentToken');
+                const subadminToken = localStorage.getItem('subadminToken'); // ADD THIS
 
                 const adminUserStr = localStorage.getItem('adminUser');
                 const clientUserStr = localStorage.getItem('clientUser');
                 const superadminUserStr = localStorage.getItem('superadminUser');
                 const agentUserStr = localStorage.getItem('agentUser');
+                const subadminUserStr = localStorage.getItem('subadminUser'); // ADD THIS
 
                 // Set all available user objects
                 if (adminUserStr) setAdminUser(JSON.parse(adminUserStr));
                 if (clientUserStr) setClientUser(JSON.parse(clientUserStr));
                 if (superadminUserStr) setSuperadminUser(JSON.parse(superadminUserStr));
                 if (agentUserStr) setAgentUser(JSON.parse(agentUserStr));
+                if (subadminUserStr) setSubadminUser(JSON.parse(subadminUserStr)); // ADD THIS
 
                 // Check if impersonation is active
                 if (isImpersonationActive() && clientToken && clientUserStr) {
@@ -155,6 +163,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                         targetRole = 'superadmin';
                     } else if (adminToken && adminUserStr) {
                         targetRole = 'admin';
+                    } else if (subadminToken && subadminUserStr) { // ADD THIS
+                        targetRole = 'subadmin';
                     } else if (agentToken && agentUserStr) {
                         targetRole = 'agent';
                     } else if (clientToken && clientUserStr) {
@@ -165,7 +175,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                 if (targetRole) {
                     const userData = JSON.parse(localStorage.getItem(`${targetRole}User`) || '{}');
                     setUser(userData);
-                    setActiveRole(targetRole as 'superadmin' | 'admin' | 'agent' | 'client');
+                    setActiveRole(targetRole as 'superadmin' | 'admin' | 'agent' | 'client' | 'subadmin'); // ADD subadmin
                     setIsAuthenticated(true);
                 }
             } catch (error) {
@@ -187,7 +197,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
 
     // Enhanced role switching - supports concurrent sessions
     const switchRole = (role: string, navigate?: NavigateFunction) => {
-        if (!['admin', 'client', 'superadmin', 'agent'].includes(role)) {
+        if (!['admin', 'client', 'superadmin', 'agent', 'subadmin'].includes(role)) { // ADD subadmin
             console.error('Invalid role specified');
             return;
         }
@@ -201,7 +211,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
         const token = localStorage.getItem(`${role}Token`);
 
         setUser(userData);
-        setActiveRole(role as 'superadmin' | 'admin' | 'agent' | 'client');
+        setActiveRole(role as 'superadmin' | 'admin' | 'agent' | 'client' | 'subadmin'); // ADD subadmin
         setIsAuthenticated(true);
 
         // Update axios default headers for the current session
@@ -219,6 +229,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                     navigate('/client/dashboard');
                 } else if (role === 'agent') {
                     navigate('/agent/dashboard');
+                } else if (role === 'subadmin') { // ADD THIS
+                    navigate('/subadmin/dashboard');
                 } else if (role === 'admin') {
                     navigate('/admin/dashboard');
                 } else if (role === 'superadmin') {
@@ -247,6 +259,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                     setAdminUser(user);
                 } else if (role === 'superadmin') {
                     setSuperadminUser(user);
+                } else if (role === 'subadmin') { // ADD THIS
+                    setSubadminUser(user);
                 } else if (role === 'agent') {
                     setAgentUser(user);
                 } else if (role === 'client') {
@@ -264,6 +278,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                 // Redirect based on role
                 if (role === 'admin' || role === 'superadmin') {
                     navigate('/admin/dashboard');
+                } else if (role === 'subadmin') { // ADD THIS
+                    navigate('/subadmin/dashboard');
                 } else if (role === 'agent') {
                     navigate('/agent/dashboard');
                 } else {
@@ -288,6 +304,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                 setAdminUser(null);
             } else if (role === 'superadmin') {
                 setSuperadminUser(null);
+            } else if (role === 'subadmin') { // ADD THIS
+                setSubadminUser(null);
             } else if (role === 'agent') {
                 setAgentUser(null);
             } else if (role === 'client') {
@@ -300,7 +318,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
 
                 if (activeSessions.length > 0) {
                     // Switch to the highest priority available session
-                    const priorityOrder = ['superadmin', 'admin', 'agent', 'client'];
+                    const priorityOrder = ['superadmin', 'admin', 'subadmin', 'agent', 'client']; // ADD subadmin
                     const nextRole = priorityOrder.find(r => activeSessions.includes(r));
 
                     if (nextRole) {
@@ -324,6 +342,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                 window.location.href = '/admingateway';
             } else if (currentRole === 'superadmin') {
                 window.location.href = '/login/superadmin';
+            } else if (currentRole === 'subadmin') { // ADD THIS
+                window.location.href = '/login/subadmin';
             } else if (currentRole === 'agent') {
                 window.location.href = '/login/agent';
             } else {
@@ -338,10 +358,11 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
         const keysToRemove = [
             'token', 'user', 'adminToken', 'adminUser',
             'clientToken', 'clientUser', 'superadminToken', 'superadminUser',
-            'agentToken', 'agentUser', 'isImpersonated'
+            'agentToken', 'agentUser', 'subadminToken', 'subadminUser', 'isImpersonated' // ADD subadmin tokens
         ];
 
         keysToRemove.forEach(key => localStorage.removeItem(key));
+
         // Capture current role before resetting state
         const currentRole = activeRole;
 
@@ -351,6 +372,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
         setClientUser(null);
         setSuperadminUser(null);
         setAgentUser(null);
+        setSubadminUser(null); // ADD THIS
         setActiveRole(null);
         setIsAuthenticated(false);
         setIsImpersonated(false);
@@ -366,6 +388,8 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                 navigate('/admingateway');
             } else if (currentRole === 'superadmin') {
                 navigate('/login/superadmin');
+            } else if (currentRole === 'subadmin') { // ADD THIS
+                navigate('/login/subadmin');
             } else if (currentRole === 'agent') {
                 navigate('/login/agent');
             } else {
@@ -396,6 +420,7 @@ function AuthProviderComponent({ children }: { children: React.ReactNode }) {
                 agentUser,
                 clientUser,
                 superadminUser,
+                subadminUser, // ADD THIS
                 isAuthenticated,
                 isLoading,
                 isImpersonated,

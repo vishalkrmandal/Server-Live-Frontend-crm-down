@@ -36,7 +36,7 @@ export default function TradingPlatforms() {
 
                                     {/* Download as */}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                                        <a href="#" className="group">
+                                        <a href="https://drive.usercontent.google.com/download?id=1r421U-CKTOU1uUDytsKrSy0KIbsrbXtG&export=download&authuser=0" className="group" target="_blank" rel="noopener noreferrer">
                                             <div className={`${theme === 'dark'
                                                 ? 'bg-white/10 hover:bg-white/20 border-white/20'
                                                 : 'bg-gray-100 hover:bg-gray-200 border-gray-200'} 
@@ -53,7 +53,7 @@ export default function TradingPlatforms() {
                                             </div>
                                         </a>
 
-                                        <a href="#" className="group">
+                                        <a href="https://testflight.apple.com/join/TzaZYMDK" className="group" target="_blank" rel="noopener noreferrer">
                                             <div className={`${theme === 'dark'
                                                 ? 'bg-white/10 hover:bg-white/20 border-white/20'
                                                 : 'bg-gray-100 hover:bg-gray-200 border-gray-200'} 
@@ -70,7 +70,7 @@ export default function TradingPlatforms() {
                                             </div>
                                         </a>
 
-                                        <a href="#" className="group">
+                                        <a href="https://drive.usercontent.google.com/download?id=1GwIlybiGaaZlSqhTYHyP_ob94BUBZaQz&export=download&authuser=0" className="group" target="_blank" rel="noopener noreferrer">
                                             <div className={`${theme === 'dark'
                                                 ? 'bg-white/10 hover:bg-white/20 border-white/20'
                                                 : 'bg-gray-100 hover:bg-gray-200 border-gray-200'} 
@@ -87,7 +87,7 @@ export default function TradingPlatforms() {
                                             </div>
                                         </a>
 
-                                        <a href="#" className="group">
+                                        <a href="https://fxcglobalmt5.tgsm.io/" className="group" target="_blank" rel="noopener noreferrer">
                                             <div className={`${theme === 'dark'
                                                 ? 'bg-white/10 hover:bg-white/20 border-white/20'
                                                 : 'bg-gray-100 hover:bg-gray-200 border-gray-200'} 

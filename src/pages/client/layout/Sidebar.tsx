@@ -257,7 +257,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
               <img
                 src="/logo-removebg.png"
                 alt="KiteForex Logo"
-                className="h-8 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
+                className="h-24 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
               />
             </div>
           ) : (

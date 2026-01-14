@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Wallet, AlertCircle, ChevronLeft, ArrowRight, Loader } from "lucide-react";
+import { Wallet, ChevronLeft, ArrowRight, Loader } from "lucide-react";
 import axios from "axios";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
@@ -61,7 +61,7 @@ export default function Withdrawal() {
     withdrawals: false
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [hasOpenTrades, setHasOpenTrades] = useState(false);
+  // const [hasOpenTrades, setHasOpenTrades] = useState(false);
   const [profilePaymentMethods, setProfilePaymentMethods] = useState<any>(null);
   const [availableWallets, setAvailableWallets] = useState<any[]>([]);
   const [selectedWallet, setSelectedWallet] = useState<any>(null);
@@ -342,7 +342,7 @@ export default function Withdrawal() {
       setAmount("");
       setMethod("");
       setEWalletType("");
-      setHasOpenTrades(false);
+      // setHasOpenTrades(false);
       setStep(1);
       toast.success("Withdrawal request submitted successfully!");
     } catch (error: any) {
@@ -350,9 +350,9 @@ export default function Withdrawal() {
       toast.error(errorMessage);
 
       // If there are open trades, also update the warning message
-      if (error.response?.data?.hasOpenTrades) {
-        setHasOpenTrades(true);
-      }
+      // if (error.response?.data?.hasOpenTrades) {
+      //   setHasOpenTrades(true);
+      // }
     } finally {
       setIsSubmitting(false);
     }
@@ -778,7 +778,7 @@ export default function Withdrawal() {
                   </div>
                 </div>
 
-                <div className={`rounded-md p-3 ${hasOpenTrades ? 'bg-red-50 dark:bg-red-900/20' : 'bg-amber-50 dark:bg-amber-900/20'}`}>
+                {/* <div className={`rounded-md p-3 ${hasOpenTrades ? 'bg-red-50 dark:bg-red-900/20' : 'bg-amber-50 dark:bg-amber-900/20'}`}>
                   <div className="flex">
                     <AlertCircle className={`h-5 w-5 ${hasOpenTrades ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`} />
                     <div className="ml-3">
@@ -790,7 +790,7 @@ export default function Withdrawal() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 <Button
                   type="submit"

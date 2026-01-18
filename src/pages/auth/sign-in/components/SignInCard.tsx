@@ -292,13 +292,13 @@ export default function SignInCard({ loginType = 'client' }: SignInCardProps) {
         <>
             <Card className="w-full max-w-md shadow-2xl border-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm">
                 <CardHeader className="text-center space-y-4">
-                    {/* <div className="mx-auto rounded-full flex items-center justify-center -my-10">
+                    <div className="mx-auto rounded-full flex items-center justify-center -my-10">
                         <img
                             src="/favicon.png"
                             alt="Logo"
                             className="w-64 h-40"
                         />
-                    </div> */}
+                    </div>
                     <CardTitle className={`text-3xl font-bold bg-gradient-to-r ${roleConfig.textGradient} bg-clip-text text-transparent`}>
                         {roleConfig.title}
                     </CardTitle>

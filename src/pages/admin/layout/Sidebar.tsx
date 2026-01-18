@@ -200,11 +200,11 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
         <div className={`transition-all duration-500 ease-in-out ${shouldShowExpanded ? 'opacity-100 scale-100' : 'opacity-100 scale-100'}`}>
           {shouldShowExpanded ? (
             <div className="flex items-center space-x-2 gap-0.5 text-gray-800 dark:text-white font-bold text-2xl ">
-              {/* <img
+              <img
                 src="/logo-removebg.png"
                 alt="KiteForex Logo"
                 className="h-24 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
-              /> */}
+              />
             </div>
           ) : (
             <BarChart2 className="h-8 w-8 text-gray-800 dark:text-white transition-all duration-500 ease-in-out" />

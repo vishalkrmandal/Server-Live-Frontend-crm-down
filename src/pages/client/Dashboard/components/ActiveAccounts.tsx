@@ -84,7 +84,7 @@ const ActiveAccounts: React.FC<ActiveAccountsProps> = ({
                                         {account.accountType}
                                     </span>
                                 </div>
-                                <p className="text-sm text-muted-foreground">MT4: {account.mt5Account}</p>
+                                <p className="text-sm text-muted-foreground">MT5: {account.mt5Account}</p>
                             </div>
                             <button className="p-1 hover:bg-muted rounded">
                                 <MoreHorizontal className="h-4 w-4 text-muted-foreground" />

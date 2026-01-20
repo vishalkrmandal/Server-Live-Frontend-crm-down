@@ -1043,7 +1043,7 @@ const ClientsPage = () => {
                                                             View Details
                                                         </DropdownMenuItem>
                                                         <DropdownMenuItem onClick={() => handleViewAccounts(client)}>
-                                                            View MT4 Accounts
+                                                            View MT5 Accounts
                                                         </DropdownMenuItem>
                                                         <DropdownMenuItem onClick={() => handleImpersonateClient(client)}>
                                                             Login as Client
@@ -1220,7 +1220,7 @@ const ClientsPage = () => {
                                                                 View Details
                                                             </DropdownMenuItem>
                                                             <DropdownMenuItem onClick={() => handleViewAccounts(client)}>
-                                                                View MT4 Accounts
+                                                                View MT5 Accounts
                                                             </DropdownMenuItem>
                                                             <DropdownMenuItem onClick={() => handleImpersonateClient(client)}>
                                                                 Login as Client
@@ -2230,7 +2230,7 @@ const ClientsPage = () => {
                         text-base sm:text-lg font-semibold
                         ${theme === 'dark' ? 'text-white' : 'text-gray-900'}
                     `}>
-                                    MT4 Accounts for {selectedClient?.firstname} {selectedClient?.lastname}
+                                    MT5 Accounts for {selectedClient?.firstname} {selectedClient?.lastname}
                                 </h2>
                                 <p className={`
                         text-sm mt-1
@@ -2238,7 +2238,7 @@ const ClientsPage = () => {
                     `}>
                                     {loadingAccounts
                                         ? "Fetching latest account information from trading server..."
-                                        : "Below are all MT4 trading accounts associated with this client."
+                                        : "Below are all MT5 trading accounts associated with this client."
                                     }
                                 </p>
                             </div>
@@ -2295,13 +2295,13 @@ const ClientsPage = () => {
                             text-base sm:text-lg font-medium mb-2
                             ${theme === 'dark' ? 'text-white' : 'text-gray-900'}
                         `}>
-                                        No MT4 Accounts Found
+                                        No MT5 Accounts Found
                                     </h3>
                                     <p className={`
                             text-sm px-4
                             ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}
                         `}>
-                                        This client doesn't have any MT4 trading accounts yet.
+                                        This client doesn't have any MT5 trading accounts yet.
                                     </p>
                                 </div>
                             ) : (

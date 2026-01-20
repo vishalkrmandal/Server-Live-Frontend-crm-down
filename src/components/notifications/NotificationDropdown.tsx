@@ -335,7 +335,7 @@ export default function NotificationDropdown({
                                                 <div className="mt-1.5 p-1.5 bg-muted/50 rounded text-xs">
                                                     {safeRender(notification.type) === 'account_created' && notification.data.mt5Account && (
                                                         <div className="text-muted-foreground">
-                                                            <span className="font-medium">MT4 Account:</span> {safeRender(notification.data.mt5Account)}
+                                                            <span className="font-medium">MT5 Account:</span> {safeRender(notification.data.mt5Account)}
                                                         </div>
                                                     )}
                                                     {safeRender(notification.type) === 'account_created' && notification.data.accountType && (

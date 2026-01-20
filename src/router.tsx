@@ -20,7 +20,7 @@ import IBWithdrawal from './pages/client/Partner/IBWithdrawal';
 import TradeCommission from './pages/client/Partner/TradeCommission';
 import PartnerSummary from './pages/client/Partner/Commission/PartnerSummary';
 import CopyRequest from './pages/client/copy/CopyRequest';
-
+import MailManagement from './pages/admin/mail/MailMangement';
 
 
 // import Rating from './pages/client/copytrading/Rating';
@@ -373,7 +373,11 @@ const routes: RouteObject[] = [
           {
             path: 'agents-registration',
             element: <AgentRegistration />
-          }
+          },
+          {
+            path: 'mail',
+            element: <MailManagement />
+          },
         ]
       }
     ]

@@ -15,6 +15,7 @@ import {
   HandshakeIcon,
   // CopyPlus,
   // UsersRound,
+  Mail
 
 } from "lucide-react"
 
@@ -90,6 +91,11 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
     //   icon: UsersRound,
     //   path: "/admin/agents-registration",
     // },
+    {
+      title: "Mail Management",
+      icon: Mail,
+      path: "/admin/mail",
+    },
 
   ]
 

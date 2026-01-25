@@ -1,11 +1,12 @@
 // Frontend/src/pages/client/Dashboard/ClientDashboard.tsx
 import React, { useState, useEffect, useRef } from 'react';
-import { RefreshCw, Plus } from 'lucide-react';
+import { RefreshCw, Plus, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import DashboardStats from './components/DashboardStats';
 import RecentTransactions from './components/RecentTransactions';
 import ActiveAccounts from './components/ActiveAccounts';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 import { dashboardApi } from './dashboardApi';
 import { useTheme } from '@/context/ThemeContext';
@@ -15,6 +16,7 @@ import { useTheme } from '@/context/ThemeContext';
 // import OptimizedFinancialAnalytics from './components/OptimizedFinancialAnalytics';
 import OptimizedDailyPerformance from './components/OptimizedDailyPerformance';
 import axios from 'axios';
+import { Button } from '@/components/ui/button';
 
 
 
@@ -42,6 +44,7 @@ const ClientDashboard: React.FC = () => {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const [isRequestInProgress, setIsRequestInProgress] = useState(false);
+  const [showCompliancePopup, setShowCompliancePopup] = useState(false);
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const countdownRef = useRef<NodeJS.Timeout | null>(null);
@@ -198,6 +201,15 @@ const ClientDashboard: React.FC = () => {
       }
     };
   }, []); // Empty dependency array - runs only once on mount
+
+  useEffect(() => {
+    // Check if popup was shown in this session
+    const popupShown = sessionStorage.getItem('compliancePopupShown');
+    if (!popupShown) {
+      setShowCompliancePopup(true);
+      sessionStorage.setItem('compliancePopupShown', 'true');
+    }
+  }, []);
 
   const handleManualRefresh = () => {
     // Clear existing intervals
@@ -387,6 +399,45 @@ const ClientDashboard: React.FC = () => {
           onRefresh={() => fetchDashboardData(true)}
         />
       </div>
+      {/* Compliance Notice Popup */}
+      <Dialog open={showCompliancePopup} onOpenChange={setShowCompliancePopup}>
+        <DialogContent className="max-w-md mx-4 rounded-xl border-2 border-amber-500 dark:border-amber-600 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 dark:from-gray-900 dark:via-amber-900/20 dark:to-orange-900/20">
+          <DialogHeader>
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/30">
+              <AlertCircle className="h-10 w-10 text-amber-600 dark:text-amber-500 animate-pulse" />
+            </div>
+            <DialogTitle className="text-center text-2xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
+              Important Notice
+            </DialogTitle>
+            <DialogDescription className="text-center space-y-4 pt-4">
+              <div className="rounded-lg bg-white/50 dark:bg-gray-800/50 p-4 border border-amber-200 dark:border-amber-800">
+                <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                  Dear user,<br />
+                  We are working on compliance with the government.
+                </p>
+                <div className="my-4 p-3 bg-amber-100 dark:bg-amber-900/30 rounded-lg border-l-4 border-amber-500">
+                  <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
+                    Deposit and withdrawal will be restricted till <span className="font-bold">15/03/2026</span>
+                  </p>
+                </div>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Rest assured your funds are safe in your meta account and all our IB's are active. We will continue all withdrawals as per norms.
+                </p>
+                <p className="text-sm text-gray-500 dark:text-gray-500 mt-3 italic">
+                  Inconvenience caused is registered.<br />
+                  Thanks for your trust!
+                </p>
+              </div>
+            </DialogDescription>
+          </DialogHeader>
+          <Button
+            onClick={() => setShowCompliancePopup(false)}
+            className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold py-3 rounded-lg shadow-lg"
+          >
+            I Understand
+          </Button>
+        </DialogContent>
+      </Dialog>
     </div>
     // </div>
   );

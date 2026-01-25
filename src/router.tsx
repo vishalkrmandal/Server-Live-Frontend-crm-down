@@ -3,7 +3,8 @@ import { createBrowserRouter, RouteObject } from 'react-router-dom';
 import Layout from "./pages/client/layout/Layout"
 import Dashboard from "./pages/client/Dashboard/ClientDashboard"
 import Deposit from "./pages/client/financial/Deposit"
-import Withdrawal from "./pages/client/financial/Withdrawal"
+// import Withdrawal from "./pages/client/financial/Withdrawal"
+import ComplianceNotice from './pages/client/financial/ComplianceNotice';
 import Transfer from "./pages/client/financial/Transfer"
 import TransactionHistory from "./pages/client/financial/TransactionHistory"
 import OpenNewAccount from "./pages/client/account/OpenNewAccount"
@@ -154,7 +155,7 @@ const routes: RouteObject[] = [
               },
               {
                 path: 'withdrawal',
-                element: <Withdrawal />
+                element: <ComplianceNotice />
               },
               {
                 path: 'transfer',

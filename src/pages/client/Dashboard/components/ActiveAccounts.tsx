@@ -56,7 +56,7 @@ const ActiveAccounts: React.FC<ActiveAccountsProps> = ({
                         <p className="text-sm text-muted-foreground">{accounts.length} accounts connected</p>
                         <div className="flex flex-col-1 text-sm text-muted-foreground">
                             <h3 className="text-sm font-semibold text-foreground">Server Name:</h3>
-                            <h3 className="text-sm font-semibold text-muted-foreground">&nbsp;Hija Global Markets Ltd</h3>
+                            <h3 className="text-sm font-semibold text-muted-foreground">&nbsp;Auro Markets Ltd.</h3>
                         </div>
                     </div>
                 </div>

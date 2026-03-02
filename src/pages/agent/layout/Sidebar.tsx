@@ -1,4 +1,4 @@
-// Frontend\src\pages\admin\layout\Sidebar.tsx
+// Frontend\src\pages\agent\layout\Sidebar.tsx
 
 "use client"
 
@@ -184,7 +184,7 @@ export default function Sidebar({ open, isMobile = false, onItemClick }: Sidebar
               <img
                 src="/logo-removebg.png"
                 alt={import.meta.env.VITE_SITE_NAME + " Logo"}
-                className="h-8 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
+                className="h-14 text-gray-800 dark:text-white whitespace-nowrap transition-all duration-500 ease-in-out"
               />
             </div>
           ) : (

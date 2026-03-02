@@ -160,9 +160,9 @@ export default function Header({ toggleSidebar, isMobile }: HeaderProps) {
 
           {!isMobile && (
             <div className="hidden md:block">
-              <h1 className="text-xl font-semibold">
+              {/* <h1 className="text-xl font-semibold">
                 PrimeXBT CRM SuperAdmin
-              </h1>
+              </h1> */}
             </div>
           )}
         </div>
